@@ -28,7 +28,13 @@ document.querySelector('#search').addEventListener('input',render);
 const skillCard = skill => skill.area === 'support'
  ? `<article class="skill"><h3>${escape(skill.group)}</h3><div class="tags">${skill.items.map(item => `<span>${escape(item)}</span>`).join('')}</div></article>`
  : `<article class="skill"><h3>${escape(skill.group)}</h3><p>${escape(skill.type)}</p></article>`;
-document.querySelector('#skills').innerHTML=skills.filter(s=>s.area!=='support').map(skillCard).join('');
+const automationSkills = document.querySelector('#skills');
+automationSkills.className = 'equipment-strip equipment-competencies';
+automationSkills.innerHTML = equipment.map(item => {
+ const skill = skills.find(entry => entry.group === item.skillGroup);
+ const images = [item, ...(item.secondary ? [item.secondary] : [])];
+ return `<figure class="skill"><div class="equipment-images">${images.map(image => `<img src="${image.src}" alt="${escape(image.name)}" loading="lazy" width="600" height="600">`).join('')}</div><figcaption><h3>${escape(skill.group)}</h3><p>${escape(skill.type)}</p></figcaption></figure>`;
+}).join('');
 if(!document.querySelector('.support-area')) document.querySelector('#skills').insertAdjacentHTML('afterend',`<div class="support-area"><p class="eyebrow">KOMPETENCJE UZUPEŁNIAJĄCE</p><h3>IT jako wsparcie automatyki.</h3><p class="support-intro">Wizualizacja, integracje i automatyczne testy pomagają mi rozwijać aplikacje przemysłowe.</p><div id="support-skills" class="skills-grid">${skills.filter(s=>s.area==='support').map(skillCard).join('')}</div></div>`);
 const dialog=document.querySelector('#project-dialog');
 dialog.setAttribute('aria-label','Szczegóły projektu');
@@ -54,7 +60,7 @@ if(!document.querySelector('.work-screenshots')) document.querySelector('#skills
 
 if(!document.querySelector('.gallery-note')) document.querySelector('#projects').insertAdjacentHTML('afterend','<p class="gallery-note">Fotografie producentów oraz filmy poglądowe pokazują typy maszyn i paneli. Podgląd: 1 sekunda zdjęcia i 15 sekund wyciszonego filmu z YouTube. Filmy pokazują pracę urządzeń; autorstwo opisanych aplikacji dotyczy programowania sterowania. Logotypy technologii należą do ich właścicieli.</p>');
 
-if(!document.querySelector('.equipment-strip')) document.querySelector('#automatyka').insertAdjacentHTML('beforeend',`<div class="equipment-strip" aria-label="Przykłady urządzeń automatyki">${equipment.map(e=>`<figure><img src="${e.src}" alt="${e.name}" loading="lazy"><figcaption>${e.name}</figcaption></figure>`).join('')}</div><div class="protocol-header"><p class="eyebrow">KOMUNIKACJA PRZEMYSŁOWA</p></div><div class="protocol-logos technology-logos">${protocols.map(p=>`<div class="technology-logo" title="${p.use}"><img src="${p.src}" alt="${p.name}" loading="lazy" width="36" height="36"><span>${p.name}${p.variant?` ${p.variant}`:''}</span></div>`).join('')}</div>`);
+if(!document.querySelector('.protocol-logos')) document.querySelector('#automatyka').insertAdjacentHTML('beforeend',`<div class="protocol-header"><p class="eyebrow">KOMUNIKACJA PRZEMYSŁOWA</p></div><div class="protocol-logos technology-logos">${protocols.map(p=>`<div class="technology-logo" title="${p.use}"><img src="${p.src}" alt="${p.name}" loading="lazy" width="36" height="36"><span>${p.name}${p.variant?` ${p.variant}`:''}</span></div>`).join('')}</div>`);
 
 initControlSystem();
 const automation = document.querySelector('#automatyka');

@@ -88,12 +88,69 @@ export const technologyLogos = [
 ];
 
 export const equipment = [
- {"name":"Regulator temperatury","type":"REGULACJA TEMPERATURY","description":"Regulator temperatury do sterowania procesem cieplnym.","src":"./public/equipment/temperature-controller.jpg","source":"https://induprogress.pl/produkt/dtme04/"},
- {"name":"Sterownik PLC","type":"STEROWNIK PLC","description":"Sterownik PLC do logiki maszyny i sterowania ruchem osi. Integracja z napędami przez sieć przemysłową.","src":"./public/equipment/ax3.jpg","source":"https://induprogress.pl/kategoria-produktu/sterowanie-i-wizualizacja-procesow/sterowniki-plc/sterowniki-ruchu-ax/"},
- {"name":"Serwonapęd","type":"SERWONAPĘD / ETHERCAT","description":"Serwonapęd w wariancie EtherCAT do współpracy ze sterownikiem ruchu. Parametryzacja i diagnostyka napędu w aplikacji osi.","src":"./public/equipment/servo.jpg","source":"https://induprogress.pl/kategoria-produktu/technika-napedowa/serwonapedy/serwonapedy-serii-asd-a3/"},
- {"name":"Falownik","type":"FALOWNIK / SILNIKI","description":"Przemiennik częstotliwości do sterowania silnikiem. Integracja sieciowa zależy od wybranego wariantu i opcjonalnych kart komunikacyjnych.","src":"./public/equipment/inverter.jpg","source":"https://induprogress.pl/kategoria-produktu/technika-napedowa/przemienniki-czestotliwosci/falowniki-serii-vfd-c2000/"},
- {"name":"Panel HMI","type":"HMI","description":"Panele operatorskie: nastawy, receptury i obsługa maszyny. Dobór modelu i interfejsów do aplikacji PLC.","src":"./public/equipment/hmi.jpg","source":"https://induprogress.pl/produkt/dop-115wx/"},
- {"name":"SCADA","type":"SCADA / NADZÓR PROCESU","description":"Wizualizacja instalacji, alarmy, trendy oraz historia procesu. Warstwa nadzorcza współpracująca ze sterownikiem.","src":"./public/equipment/scada.jpg","source":"https://induprogress.pl/produkt/diav-011k50000a/"}
+ {
+  "name": "Sterownik PLC",
+  "type": "STEROWNIK PLC",
+  "description": "Sterownik PLC do logiki maszyny i sterowania ruchem osi. Integracja z napędami przez sieć przemysłową.",
+  "src": "./public/equipment/ax3.jpg",
+  "source": "https://induprogress.pl/kategoria-produktu/sterowanie-i-wizualizacja-procesow/sterowniki-plc/sterowniki-ruchu-ax/",
+  "skillGroup": "Programowanie PLC"
+ },
+ {
+  "name": "Serwosilniki",
+  "skillGroup": "Motion Control",
+  "src": "./public/equipment/motion-motor.jpg",
+  "source": "https://induprogress.pl/wp-content/uploads/2026/05/Serwosilniki-E3L.jpg"
+ },
+ {
+  "name": "Serwonapęd",
+  "type": "SERWONAPĘD / ETHERCAT",
+  "description": "Serwonapęd w wariancie EtherCAT do współpracy ze sterownikiem ruchu. Parametryzacja i diagnostyka napędu w aplikacji osi.",
+  "src": "./public/equipment/servo.jpg",
+  "source": "https://induprogress.pl/kategoria-produktu/technika-napedowa/serwonapedy/serwonapedy-serii-asd-a3/",
+  "skillGroup": "Serwonapędy i falowniki",
+  "secondary": {
+   "name": "Falownik",
+   "src": "./public/equipment/inverter.jpg",
+   "source": "https://induprogress.pl/kategoria-produktu/technika-napedowa/przemienniki-czestotliwosci/falowniki-serii-vfd-c2000/"
+  }
+ },
+ {
+  "name": "Panel HMI",
+  "type": "HMI",
+  "description": "Panele operatorskie: nastawy, receptury i obsługa maszyny. Dobór modelu i interfejsów do aplikacji PLC.",
+  "src": "./public/equipment/hmi.jpg",
+  "source": "https://induprogress.pl/produkt/dop-115wx/",
+  "skillGroup": "Panele operatorskie HMI"
+ },
+ {
+  "name": "Regulator temperatury",
+  "type": "REGULACJA TEMPERATURY",
+  "description": "Regulator temperatury do sterowania procesem cieplnym.",
+  "src": "./public/equipment/temperature-controller.jpg",
+  "source": "https://induprogress.pl/produkt/dtme04/",
+  "skillGroup": "Regulatory temperatury"
+ },
+ {
+  "name": "SCADA",
+  "type": "SCADA / NADZÓR PROCESU",
+  "description": "Wizualizacja instalacji, alarmy, trendy oraz historia procesu. Warstwa nadzorcza współpracująca ze sterownikiem.",
+  "src": "./public/equipment/scada.jpg",
+  "source": "https://induprogress.pl/produkt/diav-011k50000a/",
+  "skillGroup": "SCADA i dane procesowe"
+ },
+ {
+  "name": "Robot przemysłowy",
+  "skillGroup": "Robotyka i elektrotechnika",
+  "src": "./public/equipment/robot.jpg",
+  "source": "https://induprogress.pl/wp-content/uploads/2026/11/DRS40L3SSA.jpg"
+ },
+ {
+  "name": "Switch przemysłowy",
+  "skillGroup": "Komunikacja przemysłowa",
+  "src": "./public/equipment/industrial-switch.jpg",
+  "source": "https://induprogress.pl/wp-content/uploads/2026/03/DVS-005W01-MC01.JPG"
+ }
 ];
 export const protocols = [
  {name:'EtherCAT',src:'./public/protocols/ethercat.png',source:'https://www.hilscher.com/products/pc-cards-for-industrial-ethernet-fieldbus/pci-express/cifx-50e-re',use:'Sterowanie ruchem i wymiana danych z serwonapędami.'},
