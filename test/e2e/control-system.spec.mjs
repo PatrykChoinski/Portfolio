@@ -36,7 +36,7 @@ test('control architecture fits mobile and remains readable without JavaScript',
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  for (const wires of await page.locator('.control-wires').all()) await expect(wires).toBeHidden();
  await page.locator('[data-device="temperature"]').click();await expect(page.locator('#control-detail')).toContainText('PID');
- for(const card of await page.locator('.control-device').all()){const box=await card.boundingBox();expect(box.width).toBeGreaterThan(130);expect(box.height).toBeGreaterThanOrEqual(170);}
+ for(const card of await page.locator('.control-device').all()){const box=await card.boundingBox();expect(box.width).toBeGreaterThan(130);expect(box.height).toBeGreaterThanOrEqual(150);}
  const context=await browser.newContext({javaScriptEnabled:false});const staticPage=await context.newPage();
  await staticPage.goto('/');await expect(staticPage.locator('#system-sterowania')).toContainText('Wyspa EB80');await expect(staticPage.locator('#system-sterowania [data-device]')).toHaveCount(devices.length);await context.close();
 });

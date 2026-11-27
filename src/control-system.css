@@ -36,3 +36,19 @@
 .software-logos .technology-logo{display:flex;align-items:center;gap:9px;border:0;background:transparent;padding:4px 0;font-size:12px;white-space:nowrap}
 .software-logos .technology-logo img{width:32px;height:32px;padding:4px}
 @media(max-width:700px){.software-groups{grid-template-columns:1fr;gap:24px}.software-logos{gap:8px 16px}}
+
+.control-integration{aspect-ratio:1120/495}
+.control-field{aspect-ratio:1120/415}
+.control-device-icon{width:60px;height:42px;flex-shrink:0}
+.control-device{padding:6px}
+.control-device strong{font-size:12px}
+.control-device-network{margin-top:3px;font-size:7px}
+.control-device-tag{font-size:7px}
+.integration-band{font-size:11px;left:18px}
+.control-title{font-size:28px}
+@media(max-width:700px){
+ .control-integration,.control-field{aspect-ratio:auto}
+ .control-device{min-height:150px}
+ .control-device-tag,.control-device-network{font-size:8px}
+ .control-integration .control-device[data-device]{grid-column:auto;grid-row:auto}
+}
