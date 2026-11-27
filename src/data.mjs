@@ -398,32 +398,32 @@ export const controlSystem = {
  title:'Od ERP do urządzeń maszyny.',
  networks:[{id:'ethernet',label:'Ethernet',description:'Sieć IT/OT, SCADA, HMI i PLC'},{id:'ethercat',label:'EtherCAT',description:'PLC → serwonapędy → wyspa EB80 → falowniki'},{id:'modbus',label:'Modbus RTU / RS-485',description:'PLC ↔ regulator temperatury'}],
  layers:[
-  {id:'enterprise',title:'Zarządzanie produkcją i przedsiębiorstwem',y:12,devices:[
-   {id:'erp',name:'ERP / SAP',tag:'PLANOWANIE I ZASOBY',kind:'erp',network:'ethernet',x:40,y:50,w:230,h:140,description:'System ERP, np. SAP, zarządza zleceniami, materiałami i zasobami. Wymiana z MES może obejmować plany produkcyjne oraz potwierdzenia realizacji przez API lub interfejs integracyjny.'},
-   {id:'switch-it',name:'Switch IT',tag:'SIEĆ ZAKŁADOWA',kind:'switch',network:'ethernet',x:440,y:50,w:240,h:140,description:'Łączy systemy przedsiębiorstwa w sieci Ethernet. Połączenia z siecią automatyki przechodzą przez router z firewallem i reguły dostępu IT/OT.'},
-   {id:'mes',name:'MES',tag:'REALIZACJA PRODUKCJI',kind:'server',network:'ethernet',x:850,y:50,w:230,h:140,description:'Nadzoruje realizację zleceń, identyfikowalność partii i wyniki produkcji. Przekazuje zlecenia oraz odbiera dane procesu przez kontrolowaną warstwę integracji.'}
+  {id:'enterprise',title:'Zarządzanie produkcją i przedsiębiorstwem',y:8,devices:[
+   {id:'erp',name:'ERP / SAP',tag:'PLANOWANIE I ZASOBY',kind:'erp',network:'ethernet',x:30,y:30,w:300,h:105,description:'System ERP, np. SAP, zarządza zleceniami, materiałami i zasobami. Wymiana z MES może obejmować plany produkcyjne oraz potwierdzenia realizacji przez API lub interfejs integracyjny.'},
+   {id:'switch-it',name:'Switch IT',tag:'SIEĆ ZAKŁADOWA',kind:'switch',network:'ethernet',x:410,y:30,w:300,h:105,description:'Łączy systemy przedsiębiorstwa w sieci Ethernet. Połączenia z siecią automatyki przechodzą przez router z firewallem i reguły dostępu IT/OT.'},
+   {id:'mes',name:'MES',tag:'REALIZACJA PRODUKCJI',kind:'server',network:'ethernet',x:790,y:30,w:300,h:105,description:'Nadzoruje realizację zleceń, identyfikowalność partii i wyniki produkcji. Przekazuje zlecenia oraz odbiera dane procesu przez kontrolowaną warstwę integracji.'}
   ]},
-  {id:'segmentation',title:'Sieć i kontrolowana wymiana IT/OT',y:265,devices:[
-   {id:'remote-access',name:'Dostęp zdalny VPN',tag:'SERWIS I DIAGNOSTYKA',kind:'vpn',network:'ethernet',x:40,y:310,w:230,h:140,description:'Szyfrowane połączenie serwisowe przez VPN z uwierzytelnieniem wieloskładnikowym. Dostęp do zasobów OT jest nadawany przez firewall, z ograniczeniem uprawnień i rejestrowaniem sesji.'},
-   {id:'router',name:'Router / firewall',tag:'GRANICA IT / OT',kind:'router',network:'ethernet',x:440,y:310,w:240,h:140,description:'Trasuje ruch pomiędzy wydzielonymi sieciami i filtruje dozwolone połączenia. Oddziela IT, OT i strefę DMZ. Obsługuje dostęp VPN oraz kontrolę komunikacji systemów nadrzędnych z automatyką.'},
-   {id:'gateway',name:'Brama integracyjna',tag:'STREFA DMZ',kind:'gateway',network:'ethernet',x:850,y:310,w:230,h:140,description:'Pośredniczy w wymianie danych IT/OT. Może buforować dane i udostępniać je przez OPC UA, MQTT lub API. Dostęp do sieci OT przechodzi przez reguły firewalla.'}
+  {id:'segmentation',title:'Sieć i kontrolowana wymiana IT/OT',y:173,devices:[
+   {id:'remote-access',name:'Dostęp zdalny VPN',tag:'SERWIS I DIAGNOSTYKA',kind:'vpn',network:'ethernet',x:30,y:195,w:300,h:105,description:'Szyfrowane połączenie serwisowe przez VPN z uwierzytelnieniem wieloskładnikowym. Dostęp do zasobów OT jest nadawany przez firewall, z ograniczeniem uprawnień i rejestrowaniem sesji.'},
+   {id:'router',name:'Router / firewall',tag:'GRANICA IT / OT',kind:'router',network:'ethernet',x:410,y:195,w:300,h:105,description:'Trasuje ruch pomiędzy wydzielonymi sieciami i filtruje dozwolone połączenia. Oddziela IT, OT i strefę DMZ. Obsługuje dostęp VPN oraz kontrolę komunikacji systemów nadrzędnych z automatyką.'},
+   {id:'gateway',name:'Brama integracyjna',tag:'STREFA DMZ',kind:'gateway',network:'ethernet',x:790,y:195,w:300,h:105,description:'Pośredniczy w wymianie danych IT/OT. Może buforować dane i udostępniać je przez OPC UA, MQTT lub API. Dostęp do sieci OT przechodzi przez reguły firewalla.'}
   ]},
-  {id:'supervision',title:'Nadzór i dane procesowe',y:520,devices:[
-   {id:'scada',name:'SCADA',tag:'NADZÓR PROCESU',kind:'hmi',network:'ethernet',x:40,y:565,w:230,h:140,description:'Wizualizacja procesu, alarmy, receptury i trendy. System wymienia dane z PLC przez sieć OT, np. z wykorzystaniem OPC UA, i przekazuje pomiary do bazy historycznej.'},
-   {id:'historian',name:'Baza danych / historian',tag:'HISTORIA I RAPORTY',kind:'database',network:'ethernet',x:440,y:565,w:240,h:140,description:'Zapisuje pomiary, zdarzenia i historię procesu na potrzeby trendów oraz raportów. SQL Server i PostgreSQL mogą wspierać aplikacje raportujące, a historian jest przeznaczony do danych czasowych.'},
-   {id:'switch-ot',name:'Switch przemysłowy',tag:'SIEĆ OT',kind:'switch',network:'ethernet',x:850,y:565,w:230,h:140,description:'Łączy SCADA, serwery danych oraz sterowniki w sieci przemysłowej Ethernet. Zarządzalny switch umożliwia podział VLAN i diagnostykę połączeń. Urządzenia EtherCAT pozostają na osobnej magistrali PLC.'}
+  {id:'supervision',title:'Nadzór i dane procesowe',y:338,devices:[
+   {id:'scada',name:'SCADA',tag:'NADZÓR PROCESU',kind:'hmi',network:'ethernet',x:30,y:360,w:300,h:105,description:'Wizualizacja procesu, alarmy, receptury i trendy. System wymienia dane z PLC przez sieć OT, np. z wykorzystaniem OPC UA, i przekazuje pomiary do bazy historycznej.'},
+   {id:'historian',name:'Baza danych / historian',tag:'HISTORIA I RAPORTY',kind:'database',network:'ethernet',x:410,y:360,w:300,h:105,description:'Zapisuje pomiary, zdarzenia i historię procesu na potrzeby trendów oraz raportów. SQL Server i PostgreSQL mogą wspierać aplikacje raportujące, a historian jest przeznaczony do danych czasowych.'},
+   {id:'switch-ot',name:'Switch przemysłowy',tag:'SIEĆ OT',kind:'switch',network:'ethernet',x:790,y:360,w:300,h:105,description:'Łączy SCADA, serwery danych oraz sterowniki w sieci przemysłowej Ethernet. Zarządzalny switch umożliwia podział VLAN i diagnostykę połączeń. Urządzenia EtherCAT pozostają na osobnej magistrali PLC.'}
   ]}
  ],
  devices:[
-  {id:'hmi',name:'Panel HMI',tag:'OBSŁUGA MASZYNY',kind:'hmi',network:'ethernet',x:40,y:35,w:230,h:140,description:'Ekrany operatorskie, nastawy i receptury. Panel odczytuje stan maszyny z PLC i przekazuje polecenia operatora.'},
-  {id:'plc',name:'Sterownik PLC',tag:'LOGIKA I KOORDYNACJA',kind:'plc',network:'all',x:400,y:35,w:260,h:140,description:'Realizuje sekwencje pracy maszyny, koordynuje ruch osi i wymianę danych. Łączy obsługę HMI z napędami, pneumatyką i regulacją procesu.'},
-  {id:'temperature',name:'Regulator temperatury',tag:'PROCES CIEPLNY',kind:'temperature',network:'modbus',x:850,y:35,w:230,h:140,description:'Lokalna regulacja PID lub dwustanowa z histerezą. PLC wymienia z regulatorem nastawę, wartość mierzoną i informacje o stanie przez Modbus RTU.'},
-  {id:'servo-x',name:'Serwonapęd X',tag:'OŚ X',kind:'servo',network:'ethercat',x:35,y:330,w:140,h:165,description:'Sterowanie osią X: bazowanie, pozycjonowanie i odczyt sprzężenia zwrotnego. Polecenia ruchu i status osi są wymieniane ze sterownikiem przez EtherCAT.'},
-  {id:'servo-y',name:'Serwonapęd Y',tag:'OŚ Y',kind:'servo',network:'ethercat',x:205,y:330,w:140,h:165,description:'Sterowanie osią Y i współpraca z pozostałymi osiami. PLC koordynuje ruch, a serwonapęd realizuje zadane parametry osi.'},
-  {id:'servo-z',name:'Serwonapęd Z',tag:'OŚ Z',kind:'servo',network:'ethercat',x:375,y:330,w:140,h:165,description:'Sterowanie osią Z z diagnostyką stanu i obsługą trybu ręcznego oraz automatycznego. Komunikacja ze sterownikiem przez EtherCAT.'},
-  {id:'eb80',name:'Wyspa EB80',tag:'PNEUMATYKA',kind:'valves',network:'ethercat',x:575,y:330,w:180,h:165,description:'Wyspa zaworowa steruje elementami pneumatycznymi maszyny. W pokazanym wariancie EtherCAT PLC przekazuje stany wyjść zaworów i odczytuje diagnostykę wyspy.',source:'https://ecommerce.metalwork.it/store/mw/en/Catalogue/Valves/Valve-islands-and-Fieldbus/EB-80-Electro-pneumatic-system/EB-80-Electrical-connection---E/EB-80-Electrical-connection---E/EB-80-connection-EtherCAT/p/02282E0EC'},
-  {id:'inverter-1',name:'Falownik 1',tag:'SILNIK 1',kind:'inverter',network:'ethercat',x:800,y:330,w:130,h:165,description:'Sterowanie prędkością silnika przez EtherCAT. PLC przekazuje polecenie pracy i zadaną częstotliwość, a odczytuje status oraz informacje diagnostyczne.'},
-  {id:'inverter-2',name:'Falownik 2',tag:'SILNIK 2',kind:'inverter',network:'ethercat',x:960,y:330,w:130,h:165,description:'Niezależny napęd drugiego silnika połączony z PLC przez EtherCAT. Sterownik przekazuje polecenia pracy i nastawy oraz odczytuje stan napędu.'}
+  {id:'hmi',name:'Panel HMI',tag:'OBSŁUGA MASZYNY',kind:'hmi',network:'ethernet',x:40,y:25,w:230,h:120,description:'Ekrany operatorskie, nastawy i receptury. Panel odczytuje stan maszyny z PLC i przekazuje polecenia operatora.'},
+  {id:'plc',name:'Sterownik PLC',tag:'LOGIKA I KOORDYNACJA',kind:'plc',network:'all',x:400,y:25,w:260,h:120,description:'Realizuje sekwencje pracy maszyny, koordynuje ruch osi i wymianę danych. Łączy obsługę HMI z napędami, pneumatyką i regulacją procesu.'},
+  {id:'temperature',name:'Regulator temperatury',tag:'PROCES CIEPLNY',kind:'temperature',network:'modbus',x:850,y:25,w:230,h:120,description:'Lokalna regulacja PID lub dwustanowa z histerezą. PLC wymienia z regulatorem nastawę, wartość mierzoną i informacje o stanie przez Modbus RTU.'},
+  {id:'servo-x',name:'Serwonapęd X',tag:'OŚ X',kind:'servo',network:'ethercat',x:35,y:235,w:140,h:150,description:'Sterowanie osią X: bazowanie, pozycjonowanie i odczyt sprzężenia zwrotnego. Polecenia ruchu i status osi są wymieniane ze sterownikiem przez EtherCAT.'},
+  {id:'servo-y',name:'Serwonapęd Y',tag:'OŚ Y',kind:'servo',network:'ethercat',x:205,y:235,w:140,h:150,description:'Sterowanie osią Y i współpraca z pozostałymi osiami. PLC koordynuje ruch, a serwonapęd realizuje zadane parametry osi.'},
+  {id:'servo-z',name:'Serwonapęd Z',tag:'OŚ Z',kind:'servo',network:'ethercat',x:375,y:235,w:140,h:150,description:'Sterowanie osią Z z diagnostyką stanu i obsługą trybu ręcznego oraz automatycznego. Komunikacja ze sterownikiem przez EtherCAT.'},
+  {id:'eb80',name:'Wyspa EB80',tag:'PNEUMATYKA',kind:'valves',network:'ethercat',x:575,y:235,w:180,h:150,description:'Wyspa zaworowa steruje elementami pneumatycznymi maszyny. W pokazanym wariancie EtherCAT PLC przekazuje stany wyjść zaworów i odczytuje diagnostykę wyspy.',source:'https://ecommerce.metalwork.it/store/mw/en/Catalogue/Valves/Valve-islands-and-Fieldbus/EB-80-Electro-pneumatic-system/EB-80-Electrical-connection---E/EB-80-Electrical-connection---E/EB-80-connection-EtherCAT/p/02282E0EC'},
+  {id:'inverter-1',name:'Falownik 1',tag:'SILNIK 1',kind:'inverter',network:'ethercat',x:800,y:235,w:130,h:150,description:'Sterowanie prędkością silnika przez EtherCAT. PLC przekazuje polecenie pracy i zadaną częstotliwość, a odczytuje status oraz informacje diagnostyczne.'},
+  {id:'inverter-2',name:'Falownik 2',tag:'SILNIK 2',kind:'inverter',network:'ethercat',x:960,y:235,w:130,h:150,description:'Niezależny napęd drugiego silnika połączony z PLC przez EtherCAT. Sterownik przekazuje polecenia pracy i nastawy oraz odczytuje stan napędu.'}
  ]
 };
 
@@ -484,14 +484,16 @@ export const pipelineFlow = [
 
 export const aiWorkflow = {
  title:'Praca z agentami AI.',
- lead:'Jak prowadzę projekt PLC + HMI z Claude Code i subagentami. Przykład: linia paletyzacji, trzy podmaszyny, dwa panele HMI, wymiana PLC–PLC po Modbus TCP.',
  steps:[
-  {id:'plan',title:'Planowanie zadań',description:'Plan w repo → issue parasolowe → etapy (milestone) → sub-issue na każdy punkt. Etykiety TODO → WORK IN PROGRESS → TEST.'},
-  {id:'agents',title:'Subagenci',description:'Sesja główna koordynuje. Subagent dostaje jedno issue, pliki i kryterium „gotowe”. Niezależne zadania równolegle.'},
-  {id:'kanban',title:'Kanban na żywo',description:'Lokalna tablica: karta = issue, widać który agent i model nad nią pracuje.'},
-  {id:'mockup',title:'Mockup HMI',description:'Klikalny mockup ekranów (nawigacja, tryb ręczny, alarmy, surowe IO) zatwierdzany przed projektem panelu.'},
-  {id:'cycle',title:'Cykl pracy',description:'Implementacja → kompilacja → przegląd diffu → commit → TEST. Uruchomienie na obiekcie i zamknięcie zadania robi inżynier.'},
-  {id:'visual',title:'Wizualizacje',description:'Diagramy sekwencji i sygnałów, schematy sterowania, mockupy i raporty postępu jako strony HTML.'}
+  {id:'plan',icon:'doc',label:'Plan',tag:'repo · .md'},
+  {id:'issues',icon:'tree',label:'Issues',tag:'etapy M1–M8'},
+  {id:'agents',icon:'bot',label:'Subagenci',tag:'równolegle'},
+  {id:'kanban',icon:'board',label:'Kanban',tag:'na żywo'},
+  {id:'mockup',icon:'screen',label:'Mockup HMI',tag:'akceptacja'},
+  {id:'build',icon:'chip',label:'PLC + HMI',tag:'kompilacja'},
+  {id:'test',icon:'check',label:'Test',tag:'inżynier'}
  ],
- note:'AI przyspiesza planowanie, dokumentację i powtarzalny kod. Odpowiedzialność za logikę maszyny i bezpieczeństwo pozostaje po stronie inżyniera.'
+ loop:'każde issue',
+ kanban:[{label:'TODO',agents:0},{label:'WIP',agents:2},{label:'TEST',agents:1},{label:'DONE',agents:0}],
+ outputs:[{icon:'flow',label:'Diagramy'},{icon:'screen',label:'Mockupy'},{icon:'chart',label:'Raporty'}]
 };
