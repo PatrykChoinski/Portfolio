@@ -144,18 +144,6 @@ export const technologyLogos = [
   "source": "https://github.com/devicons/devicon/tree/master/icons/threejs"
  },
  {
-  "name": "Express",
-  "area": "support",
-  "src": "./public/logos/express.svg",
-  "source": "https://github.com/devicons/devicon/tree/master/icons/express"
- },
- {
-  "name": "Eleventy",
-  "area": "support",
-  "src": "./public/logos/eleventy.svg",
-  "source": "https://github.com/devicons/devicon/tree/master/icons/eleventy"
- },
- {
   "name": "Node-RED",
   "area": "support",
   "src": "./public/logos/nodered.svg",
@@ -178,12 +166,6 @@ export const technologyLogos = [
   "area": "support",
   "src": "./public/logos/playwright.svg",
   "source": "https://github.com/devicons/devicon/tree/master/icons/playwright"
- },
- {
-  "name": "Vitest",
-  "area": "support",
-  "src": "./public/logos/vitest.svg",
-  "source": "https://github.com/devicons/devicon/tree/master/icons/vitest"
  },
  {
   "name": "Claude",
@@ -280,9 +262,7 @@ export const softwareGroups = [
    "Node.js",
    "Three.js",
    "HTML",
-   "CSS",
-   "Express",
-   "Eleventy"
+   "CSS"
   ]
  },
  {
@@ -300,8 +280,7 @@ export const softwareGroups = [
    "PowerShell",
    "Git",
    "GitHub Actions",
-   "Playwright",
-   "Vitest"
+   "Playwright"
   ]
  },
  {
