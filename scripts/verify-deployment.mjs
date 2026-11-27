@@ -2,8 +2,28 @@ import {chromium,expect} from '@playwright/test';
 import {browserChannel} from './browser.mjs';
 const target=new URL(process.argv[2]||'https://patrykchoinski.eu/');
 const app=new URL('src/app.mjs',target);
-const response=await fetch(app);if(!response.ok||!/(?:text|application)\/javascript/i.test(response.headers.get('content-type')||''))throw new Error('Module must have JavaScript MIME type: '+app);
-if(process.argv.includes('--mime-only')){console.log('Published JavaScript MIME type verified.');process.exit(0);}
+let moduleError;
+for (let attempt = 1; attempt <= 3; attempt++) {
+ try {
+  const response = await fetch(app, {
+   headers: {'User-Agent':'PortfolioDeploymentCheck/1.0', 'Cache-Control':'no-cache'},
+   signal: AbortSignal.timeout(15000)
+  });
+  const type = response.headers.get('content-type') || 'missing';
+  if (!response.ok || !/(?:text|application)\/javascript/i.test(type)) {
+   throw new Error(`Module response for ${app}: HTTP ${response.status}, Content-Type ${type}`);
+  }
+  moduleError = undefined;
+  break;
+ } catch (error) {
+  moduleError = error;
+  console.warn(`Module verification attempt ${attempt}: ${error.message}`);
+  if (attempt < 3) await new Promise(resolve => setTimeout(resolve, attempt * 3000));
+ }
+}
+if (moduleError) throw moduleError;
+if(process.argv.includes('--mime-only')){console.log('Published JavaScript MIME type verified.');}
+else {
 const browser=await chromium.launch({channel:browserChannel});
 try{
  const page=await browser.newPage({reducedMotion:'reduce'}),errors=[];page.on('pageerror',error=>errors.push(error.message));
@@ -20,3 +40,5 @@ try{
  if(errors.length)throw new Error(errors.join('\n'));
  console.log('Published site verified: modules, project filters, details, control diagram, SCADA, simulator, video embed and both CVs.');
 }finally{await browser.close();}
+
+}
