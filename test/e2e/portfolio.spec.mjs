@@ -38,8 +38,9 @@ test('SCADA signals, batch comparison and time cursor respond; 3D demo offers vi
  await video.scrollIntoViewIfNeeded();
  await expect(video.getByRole('button',{name:'Odtwórz film',exact:true})).toBeVisible();
  await expect(page.locator('.demo-links a')).toHaveCSS('background-color','rgb(194, 249, 112)');
- await expect(page.getByRole('button',{name:'Uruchom pełny symulator tutaj ↗'})).toHaveCSS('background-color','rgb(194, 249, 112)');
- await page.getByRole('button',{name:'Uruchom pełny symulator tutaj ↗'}).click();
+ await expect(page.locator('#load-simulator')).toHaveCount(0);
+ expect(await page.locator('#dema').evaluate(el=>el.querySelector('.demo-video').compareDocumentPosition(el.querySelector('.simulator-frame')) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
+ expect(await page.locator('#dema').evaluate(el=>el.querySelector('.simulator-frame').compareDocumentPosition(el.querySelector('.demo-links')) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
  await expect(page.locator('.simulator-frame')).toHaveAttribute('src','./public/apps/simulator/');
  await expect(page.frameLocator('.simulator-frame').locator('#view canvas')).toBeVisible({timeout:20000});
 });

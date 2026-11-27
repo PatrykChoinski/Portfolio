@@ -12,7 +12,7 @@ async function checkAccent(page){
 test('all outgoing links share the lime accent on the site and information pages',async({page})=>{
  for(const path of ['/','/prywatnosc.html','/statystyki.html']){await page.goto(path);await checkAccent(page);}
  await page.goto('/');await page.getByRole('button',{name:'Szczegóły: PLC z automatyczną weryfikacją'}).click();await checkAccent(page);
- await expect(page.locator('#load-simulator')).toHaveCSS('background-color','rgb(194, 249, 112)');
+ await expect(page.locator('.demo-links a')).toHaveCSS('background-color','rgb(194, 249, 112)');
 });
 test('CV has a complete portrait and three working professional destinations',async({page})=>{
  await page.goto('/public/cv/index.html');
