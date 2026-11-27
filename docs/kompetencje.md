@@ -16,7 +16,7 @@ Obszary aplikacji wymienione w CV: obróbka kamienia i drewna, opakowania karton
 
 ## Kompetencje uzupełniające
 
-SQL Server i PostgreSQL: częste wykorzystanie baz danych potwierdzone przez właściciela 23.10.2026. Claude, Codex i AI: narzędzia wspomagające pracę, wskazane przez właściciela.
+SQL Server i PostgreSQL: częste wykorzystanie baz danych potwierdzone przez właściciela 23.10.2026. Claude, Codex i AI: narzędzia wspomagające pracę, wskazane przez właściciela. Sposób pracy z subagentami: `praca-z-agentami-ai.md`.
 
 JavaScript, Node.js, WebGL służą wizualizacji maszyny i danych. Python, PowerShell, Git i CI/CD wspierają tworzenie, testowanie i utrzymanie aplikacji przemysłowych. Nie są głównym profilem zawodowym właściciela portfolio.
 
