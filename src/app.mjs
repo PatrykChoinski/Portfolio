@@ -78,8 +78,10 @@ if (competencies.tagName === 'SECTION') {
  itSection.className = 'section';
  itSection.append(support);
  automation.after(itSection);
+ const aboutSection = document.querySelector('#o-mnie');
+ if (aboutSection) itSection.before(aboutSection);
  const aiSection = document.querySelector('#praca-z-ai');
- if (aiSection) itSection.before(aiSection);
+ if (aiSection) itSection.after(aiSection);
  competencies.querySelector('.section-head').remove();
  const compactSkills = document.createElement('div');
  compactSkills.id = 'kompetencje';
