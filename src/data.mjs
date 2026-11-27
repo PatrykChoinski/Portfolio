@@ -17,6 +17,7 @@ export const experience = [
   {period:'07.2017 – 08.2017',role:'Staż inżynierski',company:'Firma z branży motoryzacyjnej',description:'Programowanie PLC Mitsubishi i robotów Fanuc oraz prace przy układach elektrycznych.'},
 ];
 export const education = [
+  {period:'2024 – 2027',title:'Automatyka i robotyka · studia magisterskie w toku',school:'Politechnika Warszawska'},
   {period:'2014 – 2018',title:'Automatyka i robotyka · studia inżynierskie',school:'Politechnika Warszawska'},
   {period:'2019 – 2020',title:'Informatyka · okres nauki według CV',school:'Politechnika Warszawska'},
 ];
@@ -162,7 +163,7 @@ export const cvEnglish = {
  {period:'10.2018 - 03.2020',role:'Technical Support Engineer',company:'Company in the industrial automation sector',description:'Technical support for PLC, HMI, SCADA, drives, motion controllers and Delta robots.'},
  {period:'07.2017 - 08.2017',role:'Engineering intern',company:'Company in the automotive sector',description:'Programming Mitsubishi PLCs and Fanuc robots, and working on electrical systems.'}
  ],
- education:[{period:'2014 - 2018',title:'Automation and Robotics - engineering studies',school:'Warsaw University of Technology'},{period:'2019 - 2020',title:'Computer Science - period of study listed in the CV',school:'Warsaw University of Technology'}],
+ education:[{period:'2024 - 2027',title:'Automation and Robotics - master’s studies in progress',school:'Warsaw University of Technology'},{period:'2014 - 2018',title:'Automation and Robotics - engineering studies',school:'Warsaw University of Technology'},{period:'2019 - 2020',title:'Computer Science - period of study listed in the CV',school:'Warsaw University of Technology'}],
  skills:[
  ['PLC programming',['PLC','Structured Text']],
  ['Motion control',['Positioning','Axis homing','Interpolation','Motion profiles']],
