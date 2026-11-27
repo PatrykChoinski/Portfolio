@@ -23,6 +23,9 @@ export function initPipeline(root, runs) {
  let position = Infinity;
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
  root.innerHTML = `<ol class="pipeline-flow" aria-label="Od commitu do raportu">${pipelineFlow.map(stage => `<li data-stage="${stage.id}"><strong>${stage.title}</strong><span>${stage.description}</span></li>`).join('')}</ol><div class="pipeline-toolbar"><label>Przebieg <select id="pipeline-run">${runs.map((run,index)=>`<option value="${index}">#${run.number} · ${run.date.slice(0,10)} · ${run.result==='success'?'udany':'błąd kompilacji'}</option>`).join('')}</select></label><button id="pipeline-play" type="button">Odtwórz Actions ▶</button></div><p class="pipeline-note">Odtworzenie rzeczywistego przebiegu GitHub Actions w skróconym czasie.</p><ol class="pipeline-steps"></ol><p id="pipeline-result" role="status"></p><a class="text-link pipeline-source" target="_blank" rel="noopener noreferrer">Zobacz przebieg w GitHub Actions ↗</a>`;
+ const flow = root.querySelector('.pipeline-flow');
+ const cardBody = root.closest('.pipeline-project')?.querySelector('.card-body');
+ if (cardBody) { cardBody.querySelector('.tags')?.remove(); flow.classList.add('pipeline-flow-vertical'); cardBody.append(flow); }
  const select = root.querySelector('select');
  const button = root.querySelector('button');
 
@@ -31,7 +34,7 @@ export function initPipeline(root, runs) {
   root.querySelector('.pipeline-source').href = run.url;
   root.dataset.state = position < run.steps.length ? 'running' : run.result;
   const finished = position >= run.steps.length;
-  root.querySelectorAll('[data-stage]').forEach(stage => {
+  flow.querySelectorAll('[data-stage]').forEach(stage => {
    let state = 'success';
    if (stage.dataset.stage === 'ci') state = finished ? run.result : position < run.steps.length - 1 ? 'running' : run.result;
    if (stage.dataset.stage === 'report') state = finished ? run.steps.at(-1).result : position === run.steps.length - 1 ? 'running' : 'pending';
