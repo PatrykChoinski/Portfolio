@@ -20,6 +20,7 @@ export async function refreshGithubActivity(output='dist/public/github-activity.
   const snapshot={username:githubProfile.username,updatedAt:new Date().toISOString(),publicRepos:profile.public_repos,...calendar,commits:repositories.flat().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6)};
   await writeFile(output,JSON.stringify(snapshot));console.log('GitHub activity refreshed from public sources');return snapshot;
  }catch(error){
+  if(process.env.GITHUB_ACTIVITY_REQUIRED==='true')throw new Error('Scheduled GitHub activity refresh failed', {cause:error});
   const fallback=await readFile('public/github-activity.json','utf8');await writeFile(output,fallback);console.log('Using saved GitHub activity snapshot: '+error.message);return JSON.parse(fallback);
  }
 }
