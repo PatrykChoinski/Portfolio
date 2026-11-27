@@ -502,3 +502,17 @@ export const pipelineFlow = [
  {id:'ci',title:'CI/CD · GitHub Actions',description:'Kompilacja → wdrożenie → test PLC'},
  {id:'report',title:'Raport',description:'Wyniki testów i logi przebiegu'}
 ];
+
+export const aiWorkflow = {
+ title:'Praca z agentami AI.',
+ lead:'Jak prowadzę projekt PLC + HMI z Claude Code i subagentami. Przykład: linia paletyzacji, trzy podmaszyny, dwa panele HMI, wymiana PLC–PLC po Modbus TCP.',
+ steps:[
+  {id:'plan',title:'Planowanie zadań',description:'Plan w repo → issue parasolowe → etapy (milestone) → sub-issue na każdy punkt. Etykiety TODO → WORK IN PROGRESS → TEST.'},
+  {id:'agents',title:'Subagenci',description:'Sesja główna koordynuje. Subagent dostaje jedno issue, pliki i kryterium „gotowe”. Niezależne zadania równolegle.'},
+  {id:'kanban',title:'Kanban na żywo',description:'Lokalna tablica: karta = issue, widać który agent i model nad nią pracuje.'},
+  {id:'mockup',title:'Mockup HMI',description:'Klikalny mockup ekranów (nawigacja, tryb ręczny, alarmy, surowe IO) zatwierdzany przed projektem panelu.'},
+  {id:'cycle',title:'Cykl pracy',description:'Implementacja → kompilacja → przegląd diffu → commit → TEST. Uruchomienie na obiekcie i zamknięcie zadania robi inżynier.'},
+  {id:'visual',title:'Wizualizacje',description:'Diagramy sekwencji i sygnałów, schematy sterowania, mockupy i raporty postępu jako strony HTML.'}
+ ],
+ note:'AI przyspiesza planowanie, dokumentację i powtarzalny kod. Odpowiedzialność za logikę maszyny i bezpieczeństwo pozostaje po stronie inżyniera.'
+};
