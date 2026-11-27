@@ -23,7 +23,7 @@ test('automation comes first and all photos and application logos load',async({p
  await expect(page.locator('#support-skills .tags')).toHaveCount(0);
  await expect(page.locator('#projects .project-card').first()).toContainText('Czyszczenie i diagnostyka kanałów form');
  await expect(page.locator('#projects .project-art.has-photo')).toHaveCount(6);
- await expect(page.locator('#support-skills .technology-logo')).toHaveCount(28);
+ await expect(page.locator('#support-skills .technology-logo')).toHaveCount(25);
  await expect(page.locator('#automatyka .work-screenshots img')).toHaveCount(2);
  await expect(page.locator('#dema .work-screenshots')).toHaveCount(0);
  await expect(page.locator('.hero-portrait')).toHaveAttribute('alt','Patryk Choiński');
