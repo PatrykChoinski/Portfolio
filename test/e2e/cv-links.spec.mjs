@@ -16,10 +16,12 @@ test('all outgoing links share the lime accent on the site and information pages
 });
 test('CV has a complete portrait and three working professional destinations',async({page})=>{
  await page.goto('/public/cv/index.html');
- for(const [name,url] of [['Portfolio',site.url],['GitHub',profile.github],['LinkedIn',profile.linkedin]]){
+ for(const [name,url] of [['Portfolio',site.cvUrl],['GitHub',profile.github],['LinkedIn',profile.linkedin]]){
   const link=page.getByRole('navigation',{name:'Profile zawodowe'}).getByRole('link',{name:name+' ↗',exact:true});
   await expect(link).toHaveAttribute('href',url);await expect(link).toHaveCSS('background-color','rgb(194, 249, 112)');
  }
+ await expect(page.locator('.portfolio-url a')).toHaveAttribute('href','https://patrykchoinski.eu/');
+ await expect(page.locator('.portfolio-url a')).toHaveCSS('font-size','22.6667px');
  const photo=page.locator('.portrait');expect(await photo.evaluate(el=>el.complete&&el.naturalWidth>0)).toBeTruthy();await expect(photo).toHaveCSS('object-fit','contain');
  await page.emulateMedia({media:'print'});expect(await page.locator('.cv-page').count()).toBe(2);
  const heights=await page.locator('.cv-page').evaluateAll(els=>els.map(el=>el.getBoundingClientRect().height));
