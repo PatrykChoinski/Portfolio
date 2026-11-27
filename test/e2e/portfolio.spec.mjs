@@ -7,6 +7,11 @@ test('automation comes first and all photos and application logos load',async({p
  await expect(page.locator('h1')).toContainText('Automatyka');
  await expect(page.locator('#automatyka .application-grid')).toHaveCount(0);
  await expect(page.locator('#automatyka> .section-head h2')).toHaveText('Automatyka dla przemysłu.');
+ const packaging = await page.locator('.project-card').filter({has:page.getByRole('heading',{name:'Automatyka maszyn opakowaniowych',exact:true})}).boundingBox();
+ const process = await page.locator('.project-card').filter({has:page.getByRole('heading',{name:'Proces, receptury i raporty',exact:true})}).boundingBox();
+ expect(process.y).toBeCloseTo(packaging.y,0);
+ expect(process.x).toBeGreaterThan(packaging.x);
+
  await expect(page.locator('#skills .skill')).toHaveCount(8);
  const cards = page.locator('#skills figure');
  await expect(cards).toHaveCount(8);
