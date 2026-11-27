@@ -1,4 +1,5 @@
 import {refreshGithubActivity} from './github-activity.mjs';
+import {refreshVisu3dVersion} from './visu3d-version.mjs';
 import {createHash} from 'node:crypto';
 import { mkdir, cp, readFile, writeFile } from 'node:fs/promises';
 import { generateCvHtml } from './cv-template.mjs';
@@ -35,6 +36,7 @@ await mkdir('dist/public/cv',{recursive:true});
 await writeFile('dist/public/cv/index.html',generateCvHtml());
 await writeFile('dist/public/cv/index-en.html',generateCvHtml('en'));
 await writeFile('dist/.nojekyll','');
+await refreshVisu3dVersion();
 // Produce readable HTML for crawlers and visitors without JavaScript.
 const preview=createStaticServer('dist');
 await new Promise(resolve=>preview.listen(0,'127.0.0.1',resolve));
