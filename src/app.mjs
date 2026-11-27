@@ -5,7 +5,7 @@ import {initControlSystem} from './control-system.mjs';
 import {initVideoExcerpt} from './video-excerpt.mjs';
 import {initMachinePreviews} from './machine-previews.mjs';
 import {initAnalytics} from './analytics.mjs';
-import { automationOverview, portfolioScreenshots, profile, projects, skills, experience, applicationAreas, filterProjects, portrait, machines, technologyLogos, interactiveDemos, equipment, protocols, pipelineRuns } from './data.mjs';
+import { softwareGroups, automationOverview, portfolioScreenshots, profile, projects, skills, experience, applicationAreas, filterProjects, portrait, machines, technologyLogos, interactiveDemos, equipment, protocols, pipelineRuns } from './data.mjs';
 import {initPipeline} from './pipeline-demo.mjs';
 import {initScada} from './scada-demo.mjs';
 const escape = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -25,9 +25,6 @@ function render() {
 }
 filters.addEventListener('click',e=>{const button=e.target.closest('button');if(!button)return;category=button.dataset.category;filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));render();});
 document.querySelector('#search').addEventListener('input',render);
-const skillCard = skill => skill.area === 'support'
- ? `<article class="skill"><h3>${escape(skill.group)}</h3><div class="tags">${skill.items.map(item => `<span>${escape(item)}</span>`).join('')}</div></article>`
- : `<article class="skill"><h3>${escape(skill.group)}</h3><p>${escape(skill.type)}</p></article>`;
 const automationSkills = document.querySelector('#skills');
 automationSkills.className = 'equipment-strip equipment-competencies';
 automationSkills.innerHTML = equipment.map(item => {
@@ -35,7 +32,7 @@ automationSkills.innerHTML = equipment.map(item => {
  const images = [item, ...(item.secondary ? [item.secondary] : [])];
  return `<figure class="skill"><div class="equipment-images">${images.map(image => `<img src="${image.src}" alt="${escape(image.name)}" loading="lazy" width="600" height="600">`).join('')}</div><figcaption><h3>${escape(skill.group)}</h3><p>${escape(skill.type)}</p></figcaption></figure>`;
 }).join('');
-if(!document.querySelector('.support-area')) document.querySelector('#skills').insertAdjacentHTML('afterend',`<div class="support-area"><p class="eyebrow">KOMPETENCJE UZUPEŁNIAJĄCE</p><h3>IT jako wsparcie automatyki.</h3><p class="support-intro">Wizualizacja, integracje i automatyczne testy pomagają mi rozwijać aplikacje przemysłowe.</p><div id="support-skills" class="skills-grid">${skills.filter(s=>s.area==='support').map(skillCard).join('')}</div></div>`);
+if(!document.querySelector('.support-area')) document.querySelector('#skills').insertAdjacentHTML('afterend','<div class="support-area"><h3>Oprogramowanie i IT dla automatyki.</h3><div id="support-skills" class="software-groups"></div></div>');
 const dialog=document.querySelector('#project-dialog');
 dialog.setAttribute('aria-label','Szczegóły projektu');
 document.querySelector('#projects').addEventListener('click',e=>{const button=e.target.closest('[data-project]');if(!button)return;const p=projects.find(p=>p.id===button.dataset.project);document.querySelector('#project-detail').innerHTML=`<p class="eyebrow">${escape(p.category)}</p><h2>${escape(p.title)}</h2><p>${escape(p.sector)}</p><h3>Wyzwanie</h3><p>${escape(p.challenge)}</p><h3>Rozwiązanie</h3><p>${escape(p.solution)}</p>${p.url?`<a class="text-link" href="${p.url}" target="_blank" rel="noopener noreferrer">Repozytorium projektu ↗</a>`:''}`;dialog.showModal();});
@@ -48,8 +45,11 @@ heroMachine.removeAttribute('role');
 heroMachine.removeAttribute('aria-label');
 heroMachine.innerHTML=`<img class="hero-portrait" src="${portrait.src}" alt="${escape(portrait.alt)}" width="460" height="460" fetchpriority="high"><div class="portrait-caption"><div><strong>${profile.name}</strong><span>Field Application Engineer</span></div><span class="live">PLC × HMI × MOTION</span></div>`;
 const logoCard=logo=>`<div class="technology-logo"><img src="${logo.src}" alt="" width="36" height="36" loading="lazy"><span>${logo.name}</span></div>`;
-if(!document.querySelector('.automation-logos')) document.querySelector('#kompetencje .section-head').insertAdjacentHTML('afterend',`<div class="technology-logos automation-logos" aria-label="Oprogramowanie automatyki">${technologyLogos.filter(l=>l.area==='automation').map(logoCard).join('')}</div>`);
-if(!document.querySelector('.support-logos')) document.querySelector('.support-area').insertAdjacentHTML('beforeend',`<div class="technology-logos support-logos" aria-label="Narzędzia uzupełniające">${technologyLogos.filter(l=>l.area!=='automation').map(logoCard).join('')}</div>`);
+const softwareRoot = document.querySelector('#support-skills');
+softwareRoot.className = 'software-groups';
+softwareRoot.innerHTML = softwareGroups.map(group => `<div class="software-group"><h4>${escape(group.title)}</h4><div class="software-logos">${group.items.map(name => logoCard(technologyLogos.find(logo => logo.name === name))).join('')}</div></div>`).join('');
+document.querySelector('.support-logos')?.remove();
+document.querySelector('.support-area>h3').textContent = 'Oprogramowanie i IT dla automatyki.';
 if(!document.querySelector('#automatyka')) document.querySelector('#kompetencje').insertAdjacentHTML('beforebegin',`<section id="automatyka" class="section application-areas"><div class="section-head"><div><p class="eyebrow">GŁÓWNY OBSZAR PRACY</p><h2>Aplikacje dla przemysłu.</h2></div><p>PLC, HMI, motion, napędy i pneumatyka.<br>Doświadczenie w różnych typach maszyn.</p></div><div class="application-grid">${applicationAreas.map((area,i)=>`<div><span>${String(i+1).padStart(2,'0')}</span><h3>${area}</h3></div>`).join('')}</div></section>`);
 if(!document.querySelector('.experience-section')) document.querySelector('#cv').insertAdjacentHTML('beforebegin',`<section class="section experience-section"><div class="section-head"><div><p class="eyebrow">DOŚWIADCZENIE</p><h2>Praktyka inżynierska.</h2></div></div><div class="experience-grid">${experience.map(e=>`<article class="experience-item"><small>${escape(e.period)}</small><h3>${escape(e.role)}</h3><p class="card-sector">${escape(e.company)}</p><p>${escape(e.description)}</p></article>`).join('')}</div></section>`);
 render();
@@ -84,9 +84,8 @@ if (competencies.tagName === 'SECTION') {
  automation.append(compactSkills);
  competencies.remove();
 }
-const automationLogos = document.querySelector('.automation-logos');
-automation.querySelector('.section-head').after(automationLogos);
-automationLogos.after(document.querySelector('#kompetencje'));
+document.querySelector('.automation-logos')?.remove();
+automation.querySelector('.section-head').after(document.querySelector('#kompetencje'));
 const screenshots = document.querySelector('.work-screenshots');
 if (screenshots) automation.append(screenshots);
 document.querySelector('.support-area .support-intro')?.remove();

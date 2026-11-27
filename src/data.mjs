@@ -77,14 +77,240 @@ export const interactiveDemos={
  ]}
 };
 export const technologyLogos = [
- {"name":"SQL Server","area":"support","src":"./public/logos/sqlserver.svg","source":"https://github.com/devicons/devicon/tree/master/icons/microsoftsqlserver"},
- {"name":"PostgreSQL","area":"support","src":"./public/logos/postgresql.svg","source":"https://github.com/devicons/devicon/tree/master/icons/postgresql"},
- {"name":"Node.js","src":"./public/logos/nodejs.svg","source":"https://nodejs.org/en/about/branding"},
- {"name":"JavaScript","src":"./public/logos/javascript.svg","source":"https://github.com/devicons/devicon/tree/master/icons/javascript"},
- {"name":"Python","src":"./public/logos/python.svg","source":"https://github.com/devicons/devicon/tree/master/icons/python"},
- {"name":"Git","src":"./public/logos/git.svg","source":"https://github.com/devicons/devicon/tree/master/icons/git"},
- {"name":"SQLite","src":"./public/logos/sqlite.svg","source":"https://github.com/devicons/devicon/tree/master/icons/sqlite"},
- {"name":"GitHub Actions","src":"./public/logos/githubactions.svg","source":"https://github.com/devicons/devicon/tree/master/icons/githubactions"}
+ {
+  "name": "SQL Server",
+  "area": "support",
+  "src": "./public/logos/sqlserver.svg",
+  "source": "https://github.com/devicons/devicon/tree/master/icons/microsoftsqlserver"
+ },
+ {
+  "name": "PostgreSQL",
+  "area": "support",
+  "src": "./public/logos/postgresql.svg",
+  "source": "https://github.com/devicons/devicon/tree/master/icons/postgresql"
+ },
+ {
+  "name": "Node.js",
+  "src": "./public/logos/nodejs.svg",
+  "source": "https://nodejs.org/en/about/branding",
+  "area": "support"
+ },
+ {
+  "name": "JavaScript",
+  "src": "./public/logos/javascript.svg",
+  "source": "https://github.com/devicons/devicon/tree/master/icons/javascript",
+  "area": "support"
+ },
+ {
+  "name": "Python",
+  "src": "./public/logos/python.svg",
+  "source": "https://github.com/devicons/devicon/tree/master/icons/python",
+  "area": "support"
+ },
+ {
+  "name": "Git",
+  "src": "./public/logos/git.svg",
+  "source": "https://github.com/devicons/devicon/tree/master/icons/git",
+  "area": "support"
+ },
+ {
+  "name": "SQLite",
+  "src": "./public/logos/sqlite.svg",
+  "source": "https://github.com/devicons/devicon/tree/master/icons/sqlite",
+  "area": "support"
+ },
+ {
+  "name": "GitHub Actions",
+  "src": "./public/logos/githubactions.svg",
+  "source": "https://github.com/devicons/devicon/tree/master/icons/githubactions",
+  "area": "support"
+ },
+ {
+  "name": "HTML",
+  "area": "support",
+  "src": "./public/logos/html.svg",
+  "source": "https://github.com/devicons/devicon/tree/master/icons/html5"
+ },
+ {
+  "name": "CSS",
+  "area": "support",
+  "src": "./public/logos/css.svg",
+  "source": "https://github.com/devicons/devicon/tree/master/icons/css3"
+ },
+ {
+  "name": "Three.js",
+  "area": "support",
+  "src": "./public/logos/threejs.svg",
+  "source": "https://github.com/devicons/devicon/tree/master/icons/threejs"
+ },
+ {
+  "name": "Express",
+  "area": "support",
+  "src": "./public/logos/express.svg",
+  "source": "https://github.com/devicons/devicon/tree/master/icons/express"
+ },
+ {
+  "name": "Eleventy",
+  "area": "support",
+  "src": "./public/logos/eleventy.svg",
+  "source": "https://github.com/devicons/devicon/tree/master/icons/eleventy"
+ },
+ {
+  "name": "Node-RED",
+  "area": "support",
+  "src": "./public/logos/nodered.svg",
+  "source": "https://nodered.org/about/resources/"
+ },
+ {
+  "name": "FUXA",
+  "area": "support",
+  "src": "./public/logos/fuxa.svg",
+  "source": "https://github.com/frangoteam/FUXA/blob/master/client/src/assets/images/logo.svg"
+ },
+ {
+  "name": "PowerShell",
+  "area": "support",
+  "src": "./public/logos/powershell.svg",
+  "source": "https://github.com/devicons/devicon/tree/master/icons/powershell"
+ },
+ {
+  "name": "Playwright",
+  "area": "support",
+  "src": "./public/logos/playwright.svg",
+  "source": "https://github.com/devicons/devicon/tree/master/icons/playwright"
+ },
+ {
+  "name": "Vitest",
+  "area": "support",
+  "src": "./public/logos/vitest.svg",
+  "source": "https://github.com/devicons/devicon/tree/master/icons/vitest"
+ },
+ {
+  "name": "Claude",
+  "area": "support",
+  "src": "./public/logos/claude.svg",
+  "source": "https://github.com/devicons/devicon/tree/master/icons/claude"
+ },
+ {
+  "name": "Codex",
+  "area": "support",
+  "src": "./public/logos/openai.svg",
+  "source": "https://github.com/simple-icons/simple-icons/blob/14.0.0/icons/openai.svg"
+ },
+ {
+  "name": "CODESYS",
+  "area": "support",
+  "src": "./public/logos/codesys.png",
+  "source": "https://www.codesys.com/"
+ },
+ {
+  "name": "DIADesigner AX",
+  "area": "support",
+  "src": "./public/logos/diadesigner-ax.png",
+  "source": "https://www.deltaww.com/"
+ },
+ {
+  "name": "ISPSoft",
+  "area": "support",
+  "src": "./public/logos/delta.png",
+  "source": "https://www.deltaww.com/"
+ },
+ {
+  "name": "DIAScreen",
+  "area": "support",
+  "src": "./public/logos/delta.png",
+  "source": "https://www.deltaww.com/"
+ },
+ {
+  "name": "EasyBuilder Pro",
+  "area": "support",
+  "src": "./public/logos/weintek.png",
+  "source": "https://www.weintek.com/"
+ },
+ {
+  "name": "DIAView",
+  "area": "support",
+  "src": "./public/logos/delta.png",
+  "source": "https://www.deltaww.com/"
+ },
+ {
+  "name": "KingSCADA",
+  "area": "support",
+  "src": "./public/logos/wellintech.png",
+  "source": "https://www.wellintech.com/"
+ },
+ {
+  "name": "Ignition",
+  "area": "support",
+  "src": "./public/logos/ignition.png",
+  "source": "https://inductiveautomation.com/"
+ }
+];
+
+export const softwareGroups = [
+ {
+  "title": "PLC i motion",
+  "items": [
+   "CODESYS",
+   "DIADesigner AX",
+   "ISPSoft"
+  ]
+ },
+ {
+  "title": "Panele HMI",
+  "items": [
+   "DIAScreen",
+   "EasyBuilder Pro"
+  ]
+ },
+ {
+  "title": "SCADA i integracje",
+  "items": [
+   "DIAView",
+   "KingSCADA",
+   "Ignition",
+   "FUXA",
+   "Node-RED"
+  ]
+ },
+ {
+  "title": "Web i wizualizacja 3D",
+  "items": [
+   "JavaScript",
+   "Node.js",
+   "Three.js",
+   "HTML",
+   "CSS",
+   "Express",
+   "Eleventy"
+  ]
+ },
+ {
+  "title": "Bazy danych",
+  "items": [
+   "SQL Server",
+   "PostgreSQL",
+   "SQLite"
+  ]
+ },
+ {
+  "title": "Testy i automatyzacja",
+  "items": [
+   "Python",
+   "PowerShell",
+   "Git",
+   "GitHub Actions",
+   "Playwright",
+   "Vitest"
+  ]
+ },
+ {
+  "title": "AI w pracy inżynierskiej",
+  "items": [
+   "Claude",
+   "Codex"
+  ]
+ }
 ];
 
 export const equipment = [
@@ -269,3 +495,10 @@ export const advertising = {
  label:'Reklama',
  slots:[{side:'left',id:'2718183083'},{side:'right',id:'7967087440'}]
 };
+
+export const pipelineFlow = [
+ {id:'commit',title:'Commit',description:'Zapis zmian w projekcie'},
+ {id:'push',title:'Push',description:'Wysłanie kodu do repozytorium'},
+ {id:'ci',title:'CI/CD · GitHub Actions',description:'Kompilacja → wdrożenie → test PLC'},
+ {id:'report',title:'Raport',description:'Wyniki testów i logi przebiegu'}
+];

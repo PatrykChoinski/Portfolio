@@ -29,3 +29,10 @@
 .automation-competencies .equipment-competencies p{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
 @media(max-width:1000px){.equipment-competencies{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.equipment-competencies{grid-template-columns:1fr}.equipment-competencies .equipment-images{height:210px}}
+
+.software-groups{display:grid;grid-template-columns:1fr 1fr;gap:28px 42px;margin-top:26px}
+.software-group h4{font-size:14px;font-weight:600;color:var(--muted);margin:0 0 12px}
+.software-logos{display:flex;flex-wrap:wrap;gap:8px 20px}
+.software-logos .technology-logo{display:flex;align-items:center;gap:9px;border:0;background:transparent;padding:4px 0;font-size:12px;white-space:nowrap}
+.software-logos .technology-logo img{width:32px;height:32px;padding:4px}
+@media(max-width:700px){.software-groups{grid-template-columns:1fr;gap:24px}.software-logos{gap:8px 16px}}
