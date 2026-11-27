@@ -5,13 +5,14 @@ test('CV is accessible under a repository subpath',async({page})=>{await page.go
 test('automation comes first and all photos and application logos load',async({page})=>{
  await page.goto('/');
  await expect(page.locator('h1')).toContainText('Automatyka');
- await expect(page.locator('#automatyka .application-grid>div')).toHaveCount(8);
+ await expect(page.locator('#automatyka .application-grid')).toHaveCount(0);
+ await expect(page.locator('#automatyka> .section-head h2')).toHaveText('Automatyka dla przemysłu.');
  await expect(page.locator('#skills .skill')).toHaveCount(8);
  await expect(page.locator('#support-skills .skill')).toHaveCount(4);
  await expect(page.locator('#projects .project-card').first()).toContainText('Czyszczenie i diagnostyka kanałów form');
  await expect(page.locator('#projects .project-art.has-photo')).toHaveCount(6);
  await expect(page.locator('.support-logos .technology-logo')).toHaveCount(8);
- await expect(page.locator('#kompetencje .work-screenshots img')).toHaveCount(2);
+ await expect(page.locator('#automatyka .work-screenshots img')).toHaveCount(2);
  await expect(page.locator('#dema .work-screenshots')).toHaveCount(0);
  await expect(page.locator('.hero-portrait')).toHaveAttribute('alt','Patryk Choiński');
  for(const image of await page.locator('img').all()){

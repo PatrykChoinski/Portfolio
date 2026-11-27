@@ -127,9 +127,31 @@ export const portfolioScreenshots = [
 
 export const githubProfile={username:'PatrykChoinski',activityUrl:'https://github.com/PatrykChoinski?tab=overview',repositories:[{name:'Portfolio',title:'Portfolio'},{name:'Promasz-Visu3D',title:'Wizualizacja maszyny 3D'},{name:'Codesys-CI-CD',title:'Automatyczne testy PLC'}]};
 
+export const automationOverview = {
+ title:'Automatyka dla przemysłu.',
+ description:'PLC, HMI, ruch maszyn i dane produkcyjne — od urządzeń do systemów nadrzędnych.'
+};
+
 export const controlSystem = {
- title:'Jeden system. Wiele elementów.',
- networks:[{id:'ethernet',label:'Ethernet',description:'Panel operatorski ↔ PLC'},{id:'ethercat',label:'EtherCAT',description:'PLC → serwonapędy → wyspa EB80 → falowniki'},{id:'modbus',label:'Modbus RTU / RS-485',description:'PLC ↔ regulator temperatury'}],
+ title:'Od ERP do urządzeń maszyny.',
+ networks:[{id:'ethernet',label:'Ethernet',description:'Sieć IT/OT, SCADA, HMI i PLC'},{id:'ethercat',label:'EtherCAT',description:'PLC → serwonapędy → wyspa EB80 → falowniki'},{id:'modbus',label:'Modbus RTU / RS-485',description:'PLC ↔ regulator temperatury'}],
+ layers:[
+  {id:'enterprise',title:'Zarządzanie produkcją i przedsiębiorstwem',y:12,devices:[
+   {id:'erp',name:'ERP / SAP',tag:'PLANOWANIE I ZASOBY',kind:'erp',network:'ethernet',x:40,y:50,w:230,h:140,description:'System ERP, np. SAP, zarządza zleceniami, materiałami i zasobami. Wymiana z MES może obejmować plany produkcyjne oraz potwierdzenia realizacji przez API lub interfejs integracyjny.'},
+   {id:'switch-it',name:'Switch IT',tag:'SIEĆ ZAKŁADOWA',kind:'switch',network:'ethernet',x:440,y:50,w:240,h:140,description:'Łączy systemy przedsiębiorstwa w sieci Ethernet. Połączenia z siecią automatyki przechodzą przez router z firewallem i reguły dostępu IT/OT.'},
+   {id:'mes',name:'MES',tag:'REALIZACJA PRODUKCJI',kind:'server',network:'ethernet',x:850,y:50,w:230,h:140,description:'Nadzoruje realizację zleceń, identyfikowalność partii i wyniki produkcji. Przekazuje zlecenia oraz odbiera dane procesu przez kontrolowaną warstwę integracji.'}
+  ]},
+  {id:'segmentation',title:'Sieć i kontrolowana wymiana IT/OT',y:265,devices:[
+   {id:'remote-access',name:'Dostęp zdalny VPN',tag:'SERWIS I DIAGNOSTYKA',kind:'vpn',network:'ethernet',x:40,y:310,w:230,h:140,description:'Szyfrowane połączenie serwisowe przez VPN z uwierzytelnieniem wieloskładnikowym. Dostęp do zasobów OT jest nadawany przez firewall, z ograniczeniem uprawnień i rejestrowaniem sesji.'},
+   {id:'router',name:'Router / firewall',tag:'GRANICA IT / OT',kind:'router',network:'ethernet',x:440,y:310,w:240,h:140,description:'Trasuje ruch pomiędzy wydzielonymi sieciami i filtruje dozwolone połączenia. Oddziela IT, OT i strefę DMZ. Obsługuje dostęp VPN oraz kontrolę komunikacji systemów nadrzędnych z automatyką.'},
+   {id:'gateway',name:'Brama integracyjna',tag:'STREFA DMZ',kind:'gateway',network:'ethernet',x:850,y:310,w:230,h:140,description:'Pośredniczy w wymianie danych IT/OT. Może buforować dane i udostępniać je przez OPC UA, MQTT lub API. Dostęp do sieci OT przechodzi przez reguły firewalla.'}
+  ]},
+  {id:'supervision',title:'Nadzór i dane procesowe',y:520,devices:[
+   {id:'scada',name:'SCADA',tag:'NADZÓR PROCESU',kind:'hmi',network:'ethernet',x:40,y:565,w:230,h:140,description:'Wizualizacja procesu, alarmy, receptury i trendy. System wymienia dane z PLC przez sieć OT, np. z wykorzystaniem OPC UA, i przekazuje pomiary do bazy historycznej.'},
+   {id:'historian',name:'Baza danych / historian',tag:'HISTORIA I RAPORTY',kind:'database',network:'ethernet',x:440,y:565,w:240,h:140,description:'Zapisuje pomiary, zdarzenia i historię procesu na potrzeby trendów oraz raportów. SQL Server i PostgreSQL mogą wspierać aplikacje raportujące, a historian jest przeznaczony do danych czasowych.'},
+   {id:'switch-ot',name:'Switch przemysłowy',tag:'SIEĆ OT',kind:'switch',network:'ethernet',x:850,y:565,w:230,h:140,description:'Łączy SCADA, serwery danych oraz sterowniki w sieci przemysłowej Ethernet. Zarządzalny switch umożliwia podział VLAN i diagnostykę połączeń. Urządzenia EtherCAT pozostają na osobnej magistrali PLC.'}
+  ]}
+ ],
  devices:[
   {id:'hmi',name:'Panel HMI',tag:'OBSŁUGA MASZYNY',kind:'hmi',network:'ethernet',x:40,y:35,w:230,h:140,description:'Ekrany operatorskie, nastawy i receptury. Panel odczytuje stan maszyny z PLC i przekazuje polecenia operatora.'},
   {id:'plc',name:'Sterownik PLC',tag:'LOGIKA I KOORDYNACJA',kind:'plc',network:'all',x:400,y:35,w:260,h:140,description:'Realizuje sekwencje pracy maszyny, koordynuje ruch osi i wymianę danych. Łączy obsługę HMI z napędami, pneumatyką i regulacją procesu.'},

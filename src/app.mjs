@@ -5,7 +5,7 @@ import {initControlSystem} from './control-system.mjs';
 import {initVideoExcerpt} from './video-excerpt.mjs';
 import {initMachinePreviews} from './machine-previews.mjs';
 import {initAnalytics} from './analytics.mjs';
-import { portfolioScreenshots, profile, projects, skills, experience, applicationAreas, filterProjects, portrait, machines, technologyLogos, interactiveDemos, equipment, protocols, pipelineRuns } from './data.mjs';
+import { automationOverview, portfolioScreenshots, profile, projects, skills, experience, applicationAreas, filterProjects, portrait, machines, technologyLogos, interactiveDemos, equipment, protocols, pipelineRuns } from './data.mjs';
 import {initPipeline} from './pipeline-demo.mjs';
 import {initScada} from './scada-demo.mjs';
 const escape = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -25,7 +25,9 @@ function render() {
 }
 filters.addEventListener('click',e=>{const button=e.target.closest('button');if(!button)return;category=button.dataset.category;filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));render();});
 document.querySelector('#search').addEventListener('input',render);
-const skillCard=(s,i)=>`<article class="skill"><span class="skill-number">${String(i+1).padStart(2,'0')}</span><h3>${escape(s.group)}</h3><p>${escape(s.description)}</p>${s.area==='support'?`<div class="tags">${s.items.map(t=>`<span>${escape(t)}</span>`).join('')}</div>`:''}<small>${escape(s.type)}</small></article>`;
+const skillCard = skill => skill.area === 'support'
+ ? `<article class="skill"><h3>${escape(skill.group)}</h3><div class="tags">${skill.items.map(item => `<span>${escape(item)}</span>`).join('')}</div></article>`
+ : `<article class="skill"><h3>${escape(skill.group)}</h3><p>${escape(skill.type)}</p></article>`;
 document.querySelector('#skills').innerHTML=skills.filter(s=>s.area!=='support').map(skillCard).join('');
 if(!document.querySelector('.support-area')) document.querySelector('#skills').insertAdjacentHTML('afterend',`<div class="support-area"><p class="eyebrow">KOMPETENCJE UZUPEŁNIAJĄCE</p><h3>IT jako wsparcie automatyki.</h3><p class="support-intro">Wizualizacja, integracje i automatyczne testy pomagają mi rozwijać aplikacje przemysłowe.</p><div id="support-skills" class="skills-grid">${skills.filter(s=>s.area==='support').map(skillCard).join('')}</div></div>`);
 const dialog=document.querySelector('#project-dialog');
@@ -55,6 +57,34 @@ if(!document.querySelector('.gallery-note')) document.querySelector('#projects')
 if(!document.querySelector('.equipment-strip')) document.querySelector('#automatyka').insertAdjacentHTML('beforeend',`<div class="equipment-strip" aria-label="Przykłady urządzeń automatyki">${equipment.map(e=>`<figure><img src="${e.src}" alt="${e.name}" loading="lazy"><figcaption>${e.name}</figcaption></figure>`).join('')}</div><div class="protocol-header"><p class="eyebrow">KOMUNIKACJA PRZEMYSŁOWA</p></div><div class="protocol-logos technology-logos">${protocols.map(p=>`<div class="technology-logo" title="${p.use}"><img src="${p.src}" alt="${p.name}" loading="lazy" width="36" height="36"><span>${p.name}${p.variant?` ${p.variant}`:''}</span></div>`).join('')}</div>`);
 
 initControlSystem();
+const automation = document.querySelector('#automatyka');
+automation.querySelector('.section-head h2').textContent = automationOverview.title;
+automation.querySelector('.section-head .eyebrow')?.remove();
+automation.querySelector('.section-head>p').textContent = automationOverview.description;
+automation.querySelector('.application-grid')?.remove();
+const competencies = document.querySelector('#kompetencje');
+if (competencies.tagName === 'SECTION') {
+ const support = competencies.querySelector('.support-area');
+ const itSection = document.createElement('section');
+ itSection.id = 'it';
+ itSection.className = 'section';
+ itSection.append(support);
+ automation.after(itSection);
+ competencies.querySelector('.section-head').remove();
+ const compactSkills = document.createElement('div');
+ compactSkills.id = 'kompetencje';
+ compactSkills.className = 'automation-competencies';
+ compactSkills.append(...competencies.children);
+ automation.append(compactSkills);
+ competencies.remove();
+}
+const automationLogos = document.querySelector('.automation-logos');
+automation.querySelector('.section-head').after(automationLogos);
+automationLogos.after(document.querySelector('#kompetencje'));
+const screenshots = document.querySelector('.work-screenshots');
+if (screenshots) automation.append(screenshots);
+document.querySelector('.support-area .support-intro')?.remove();
+document.querySelector('.support-area .eyebrow')?.remove();
 await initGithubActivity();
 document.querySelectorAll('a[href="https://github.com/PatrykChoinski"]:not(.header-contacts a)').forEach(link=>link.classList.add('github-cta'));
 initAnalytics();
