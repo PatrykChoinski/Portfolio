@@ -84,6 +84,9 @@ jobs:
           HOSTIDO_FTP_PASSWORD: ${{ secrets.HOSTIDO_FTP_PASSWORD }}
         run: node scripts/deploy-hostido.mjs
       - name: Verify JavaScript MIME type
+        env:
+          HOSTIDO_FTP_USERNAME: ${{ secrets.HOSTIDO_FTP_USERNAME }}
+          HOSTIDO_FTP_PASSWORD: ${{ secrets.HOSTIDO_FTP_PASSWORD }}
         run: node scripts/verify-deployment.mjs https://patrykchoinski.eu/ --mime-only
   verify-hostido:
     name: Verify patrykchoinski.eu interactions

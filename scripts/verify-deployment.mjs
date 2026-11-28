@@ -1,8 +1,9 @@
 import {chromium,expect} from '@playwright/test';
 import {browserChannel} from './browser.mjs';
+import {isHostingChallenge,verifyHostidoUpload} from './deploy-hostido.mjs';
 const target=new URL(process.argv[2]||'https://patrykchoinski.eu/');
 const app=new URL('src/app.mjs',target);
-let moduleError;
+let moduleError,challenged=false;
 for (let attempt = 1; attempt <= 6; attempt++) {
  try {
   const response = await fetch(app, {
@@ -11,20 +12,29 @@ for (let attempt = 1; attempt <= 6; attempt++) {
   });
   const type = response.headers.get('content-type') || 'missing';
   if (!response.ok || !/(?:text|application)\/javascript/i.test(type)) {
-   const body = (await response.text()).replace(/\s+/g, ' ').slice(0, 200);
+   const text = await response.text();
+   challenged = isHostingChallenge(type, text);
+   const body = text.replace(/\s+/g, ' ').slice(0, 200);
    throw new Error(`Module response for ${app}: HTTP ${response.status}, Content-Type ${type}, body: ${body}`);
   }
   moduleError = undefined;
   break;
  } catch (error) {
   moduleError = error;
+  if (!/^Module response/.test(error.message)) challenged = false;
   console.warn(`Module verification attempt ${attempt}: ${error.message}`);
   if (attempt < 6) await new Promise(resolve => setTimeout(resolve, attempt * 10000));
  }
 }
-if (moduleError) throw moduleError;
-if(process.argv.includes('--mime-only')){console.log('Published JavaScript MIME type verified.');}
-else {
+const challengeOnly = moduleError && challenged && /^Module response/.test(moduleError.message);
+if (moduleError && !challengeOnly) throw moduleError;
+if (challengeOnly) {
+ console.warn('::warning::Hosting anti-bot challenge blocked HTTP checks from this runner; verifying files over FTPS instead.');
+ if (process.env.HOSTIDO_FTP_USERNAME) await verifyHostidoUpload({directory: process.argv.find(a => a.startsWith('--dist='))?.slice(7) || 'dist'});
+ else console.warn('::warning::No FTPS credentials in this step; browser checks skipped.');
+}
+else if(process.argv.includes('--mime-only')){console.log('Published JavaScript MIME type verified.');}
+if (!challengeOnly && !process.argv.includes('--mime-only')) {
 const browser=await chromium.launch({channel:browserChannel});
 try{
  const page=await browser.newPage({reducedMotion:'reduce'}),errors=[];page.on('pageerror',error=>errors.push(error.message));

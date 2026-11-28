@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {resolve,sep} from 'node:path';
-import {deployHostido,hostidoConfig} from '../scripts/deploy-hostido.mjs';
+import {deployHostido,hostidoConfig,isHostingChallenge,verifyHostidoUpload} from '../scripts/deploy-hostido.mjs';
 const env={HOSTIDO_FTP_USERNAME:'test-user',HOSTIDO_FTP_PASSWORD:'test-password'};
 test('Hostido requires explicit credentials and verified TLS',()=>{
  assert.throws(()=>hostidoConfig({}),/HOSTIDO_FTP_USERNAME/);
@@ -27,4 +27,20 @@ test('temporary FTPS data failures retry with fresh attempts but authentication 
  const {publishWithRetries}=await import('../scripts/deploy-hostido.mjs');let attempts=0;
  assert.equal(await publishWithRetries(async()=>{attempts++;if(attempts<3)throw {code:425};return 'published';},async()=>{}),'published');assert.equal(attempts,3);
  attempts=0;await assert.rejects(publishWithRetries(async()=>{attempts++;throw Object.assign(new Error('Login failed'),{code:530});},async()=>{}),{code:530});assert.equal(attempts,1);
+});
+test('Hostido anti-bot challenge is recognised, our own pages and JS are not',()=>{
+ const challenge='<!DOCTYPE html> <html lang="en"> <head> <meta charset="utf8"> <script nonce="abc=="> (function(){})';
+ assert.equal(isHostingChallenge('text/html',challenge),true);
+ assert.equal(isHostingChallenge('text/html','<!doctype html><html lang="pl"><head><script nonce="x"></script>'),false);
+ assert.equal(isHostingChallenge('text/javascript',challenge),false);
+ assert.equal(isHostingChallenge('text/html','<html lang="en"><body>404</body>'),false);
+});
+test('FTPS read-back passes on identical files and fails on a difference',async()=>{
+ const root=await mkdtemp(resolve(tmpdir(),'portfolio-readback-'));
+ try{
+  await writeFile(resolve(root,'index.html'),'same');
+  const make=content=>({access:async()=>{},close:()=>{},downloadTo:async(stream)=>{await new Promise(r=>stream.write(Buffer.from(content),r));}});
+  await verifyHostidoUpload({directory:root,env,client:make('same'),files:['index.html']});
+  await assert.rejects(verifyHostidoUpload({directory:root,env,client:make('other'),files:['index.html']}),/differs/);
+ }finally{await rm(root,{recursive:true,force:true});}
 });

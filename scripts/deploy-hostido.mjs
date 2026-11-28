@@ -5,6 +5,7 @@ import {Client} from 'basic-ftp';
 import {readdir,readFile} from 'node:fs/promises';
 import {resolve,relative} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {Writable} from 'node:stream';
 export function hostidoTlsOptions(){
  const certificates=readFileSync(new URL('./certificates/hostido-intermediates.pem',import.meta.url),'utf8').match(/-----BEGIN CERTIFICATE-----[\s\S]+?-----END CERTIFICATE-----/g);
  const [intermediate,cross]=certificates.map(pem=>new X509Certificate(pem));
@@ -37,6 +38,23 @@ export async function deployHostido({directory='dist',env=process.env,client=new
    await client.uploadFrom(file.local,file.remote);
   }
   console.log(`Uploaded ${uploads.length} files to patrykchoinski.eu over FTPS.`);
+ }finally{client.close();}
+}
+// Hostido's server-level anti-bot sometimes answers CI runner IPs with a JS challenge page instead of our files.
+export function isHostingChallenge(type,body){
+ return /text\/html/i.test(type||'')&&!/<html lang="pl"/i.test(body)&&/<script nonce=/i.test(body);
+}
+// Read published files back over FTPS and compare them byte for byte with the build.
+export async function verifyHostidoUpload({directory='dist',env=process.env,client=new Client(60000),files=['index.html','src/app.mjs','.htaccess']}={}){
+ try{
+  const root=resolve(directory);
+  await client.access(hostidoConfig(env));
+  for(const file of files){
+   const chunks=[];
+   await client.downloadTo(new Writable({write(chunk,_,done){chunks.push(chunk);done();}}),'/'+file);
+   if(!Buffer.concat(chunks).equals(await readFile(resolve(root,file))))throw new Error('Published file differs from build: '+file);
+  }
+  console.log(`FTPS read-back verified ${files.length} files on patrykchoinski.eu.`);
  }finally{client.close();}
 }
 export async function publishWithRetries(operation,pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))){
