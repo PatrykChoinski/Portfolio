@@ -3,7 +3,7 @@ import {browserChannel} from './browser.mjs';
 const target=new URL(process.argv[2]||'https://patrykchoinski.eu/');
 const app=new URL('src/app.mjs',target);
 let moduleError;
-for (let attempt = 1; attempt <= 3; attempt++) {
+for (let attempt = 1; attempt <= 6; attempt++) {
  try {
   const response = await fetch(app, {
    headers: {'User-Agent':'PortfolioDeploymentCheck/1.0', 'Cache-Control':'no-cache'},
@@ -11,14 +11,15 @@ for (let attempt = 1; attempt <= 3; attempt++) {
   });
   const type = response.headers.get('content-type') || 'missing';
   if (!response.ok || !/(?:text|application)\/javascript/i.test(type)) {
-   throw new Error(`Module response for ${app}: HTTP ${response.status}, Content-Type ${type}`);
+   const body = (await response.text()).replace(/\s+/g, ' ').slice(0, 200);
+   throw new Error(`Module response for ${app}: HTTP ${response.status}, Content-Type ${type}, body: ${body}`);
   }
   moduleError = undefined;
   break;
  } catch (error) {
   moduleError = error;
   console.warn(`Module verification attempt ${attempt}: ${error.message}`);
-  if (attempt < 3) await new Promise(resolve => setTimeout(resolve, attempt * 3000));
+  if (attempt < 6) await new Promise(resolve => setTimeout(resolve, attempt * 10000));
  }
 }
 if (moduleError) throw moduleError;
