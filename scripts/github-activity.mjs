@@ -9,7 +9,7 @@ export function parseCalendar(html){
  return {total,days};
 }
 
-async function get(url){const r=await fetch(url,{headers:{Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error('GitHub returned '+r.status);return r;}
+async function get(url){const headers={Accept:'application/vnd.github+json'};if(process.env.GITHUB_TOKEN&&url.startsWith('https://api.github.com/'))headers.Authorization='Bearer '+process.env.GITHUB_TOKEN;const r=await fetch(url,{headers,signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error('GitHub returned '+r.status);return r;}
 export async function refreshGithubActivity(output='dist/public/github-activity.json'){
  try{
   const [calendar,profile,...repositories]=await Promise.all([
@@ -21,6 +21,8 @@ export async function refreshGithubActivity(output='dist/public/github-activity.
   await writeFile(output,JSON.stringify(snapshot));console.log('GitHub activity refreshed from public sources');return snapshot;
  }catch(error){
   if(process.env.GITHUB_ACTIVITY_REQUIRED==='true')throw new Error('Scheduled GitHub activity refresh failed', {cause:error});
-  const fallback=await readFile('public/github-activity.json','utf8');await writeFile(output,fallback);console.log('Using saved GitHub activity snapshot: '+error.message);return JSON.parse(fallback);
+  let fallback=JSON.parse(await readFile('public/github-activity.json','utf8'));
+  try{const published=await (await get('https://patrykchoinski.github.io/Portfolio/public/github-activity.json')).json();if(published?.days?.length>=350&&published.updatedAt>fallback.updatedAt)fallback=published;}catch{}
+  await writeFile(output,JSON.stringify(fallback));console.log(`Using saved GitHub activity snapshot from ${fallback.updatedAt}: ${error.message}`);return fallback;
  }
 }
