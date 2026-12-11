@@ -9,13 +9,13 @@ export function parseCalendar(html){
  return {total,days};
 }
 
-async function get(url){const headers={Accept:'application/vnd.github+json'};if(process.env.GITHUB_TOKEN&&url.startsWith('https://api.github.com/'))headers.Authorization='Bearer '+process.env.GITHUB_TOKEN;const r=await fetch(url,{headers,signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error('GitHub returned '+r.status);return r;}
+async function get(url){const headers={Accept:'application/vnd.github+json'};const token=process.env.ACTIVITY_TOKEN||process.env.GITHUB_TOKEN;if(token&&url.startsWith('https://api.github.com/'))headers.Authorization='Bearer '+token;const r=await fetch(url,{headers,signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error('GitHub returned '+r.status);return r;}
 export async function refreshGithubActivity(output='dist/public/github-activity.json'){
  try{
   const [calendar,profile,...repositories]=await Promise.all([
    get(`https://github.com/users/${githubProfile.username}/contributions`).then(r=>r.text()).then(parseCalendar),
    get(`https://api.github.com/users/${githubProfile.username}`).then(r=>r.json()),
-   ...githubProfile.repositories.map(async repo=>{const rows=await (await get(`https://api.github.com/repos/${githubProfile.username}/${repo.name}/commits?author=${githubProfile.username}&per_page=4`)).json();return rows.map(row=>({sha:row.sha,url:`https://github.com/${githubProfile.username}/${repo.name}/commit/${row.sha}`,project:repo.title,date:row.commit.author.date}));})
+   ...githubProfile.repositories.map(async repo=>{try{const rows=await (await get(`https://api.github.com/repos/${githubProfile.username}/${repo.name}/commits?author=${githubProfile.username}&per_page=4`)).json();return rows.map(row=>({sha:row.sha,url:repo.private?null:`https://github.com/${githubProfile.username}/${repo.name}/commit/${row.sha}`,project:repo.title,date:row.commit.author.date}));}catch(error){console.warn(`Skipping commits of ${repo.name}: ${error.message}`);return [];}})
   ]);
   const snapshot={username:githubProfile.username,updatedAt:new Date().toISOString(),publicRepos:profile.public_repos,...calendar,commits:repositories.flat().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6)};
   await writeFile(output,JSON.stringify(snapshot));console.log('GitHub activity refreshed from public sources');return snapshot;

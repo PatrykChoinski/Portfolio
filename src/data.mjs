@@ -387,7 +387,7 @@ export const portfolioScreenshots = [
  {id:'scada-screen',title:'Trendy i raporty procesu',src:'./public/screenshots/scada-trends.png',alt:'Zrzut aplikacji SCADA z trendami i wyborem sygnałów',caption:'Rzeczywisty ekran aplikacji SCADA: trendy procesu i wybór sygnałów.'}
 ];
 
-export const githubProfile={username:'PatrykChoinski',activityUrl:'https://github.com/PatrykChoinski?tab=overview',repositories:[{name:'Portfolio',title:'Portfolio'},{name:'Promasz-Visu3D',title:'Wizualizacja maszyny 3D'},{name:'Codesys-CI-CD',title:'Automatyczne testy PLC'}]};
+export const githubProfile={username:'PatrykChoinski',activityUrl:'https://github.com/PatrykChoinski?tab=overview',repositories:[{name:'Portfolio',title:'Portfolio'},{name:'Promasz-Visu3D',title:'Wizualizacja maszyny 3D',private:true},{name:'Codesys-CI-CD',title:'Automatyczne testy PLC'}]};
 
 export const automationOverview = {
  title:'Automatyka dla przemysłu.',
