@@ -61,7 +61,7 @@ export const machines = [
 ];
 export const interactiveDemos={
  visu:{title:'Ruch maszyny w 3D',video:'./public/video/elipsa-5x.mp4',url:'https://patrykchoinski.github.io/Promasz-Visu3D/?kiosk=1',repo:'PatrykChoinski/Promasz-Visu3D'},
- hmi:{title:'Panel HMI linii do palet',description:'Ekrany panelu operatorskiego Delta DOP-107PV (800×480) odtworzone 1:1 z projektu DIAScreen: nawigacja między ekranami i klawiatura wprowadzania wartości. Podgląd bez połączenia ze sterownikiem.',url:'https://induprogress-app.github.io/AMIX_LiniaDoPalet/HMI/FP6/?kiosk=1'},
+ hmi:{title:'Panel operatorski HMI',description:'Uproszczona, własna wersja panelu 800×480 w stylu moich projektów HMI: praca automatyczna, sterowanie ręczne, parametry z klawiaturą i walidacją zakresu oraz alarmy z potwierdzaniem. Nazwy i wartości są umowne.'},
  scada:{title:'SCADA mieszalnika — trendy i raporty',description:'Interaktywny podgląd funkcji wykresów z projektu: porównanie przebiegów, wybór sygnałów i śledzenie etapów cyklu. Dane demonstracyjne, bez połączenia z instalacją.',signals:[
  {key:'mixer',name:'Temperatura mieszalnika',unit:'°C',max:120,color:'#ad8be3',axis:'temp'},
  {key:'flap',name:'Temperatura klapy',unit:'°C',max:120,color:'#ff6b9d',axis:'temp'},

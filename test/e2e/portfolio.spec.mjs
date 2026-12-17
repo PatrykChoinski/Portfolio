@@ -59,3 +59,21 @@ test('SCADA signals, batch comparison and time cursor respond; 3D demo offers vi
 test('merged projects, IT databases and automation equipment remain in their intended sections',async({page})=>{await page.goto('/');await expect(page.locator('#maszyny')).toHaveCount(0);await expect(page.locator('#skills')).not.toContainText('SQL Server');await expect(page.locator('#skills')).not.toContainText('PostgreSQL');await expect(page.locator('#support-skills')).toContainText('SQL Server');await expect(page.locator('#support-skills')).toContainText('PostgreSQL');await expect(page.locator('#support-skills')).toContainText('Claude');await expect(page.locator('#support-skills')).toContainText('Codex');await expect(page.locator('#support-skills')).toContainText('Three.js');await expect(page.locator('#support-skills')).toContainText('FUXA');await expect(page.locator('#support-skills')).toContainText('Ignition');await expect(page.locator('#projects')).not.toContainText('4000');await expect(page.locator('.equipment-strip figure')).toHaveCount(8);await expect(page.locator('.protocol-logos img')).toHaveCount(6);await expect(page.locator('#projects')).not.toContainText('Energia pod kontrolą');await expect(page.locator('#projects')).not.toContainText('Maszyna w przeglądarce');await expect(page.getByRole('heading',{name:'Ekosystem sterowania.'})).toHaveCount(0);});
 
 test('Actions replay animates real steps and preserves the failed run outcome',async({page})=>{await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/');await expect(page.locator('#pipeline-result')).toContainText('powodzeniem');await page.locator('#pipeline-demo').scrollIntoViewIfNeeded();await expect(page.locator('.pipeline-steps [data-state=running]')).toHaveCount(1);await page.getByRole('button',{name:'Odtwórz Actions ▶'}).click();await expect(page.locator('.pipeline-steps [data-state=running]')).toHaveCount(1);await expect(page.locator('#pipeline-result')).toContainText('powodzeniem',{timeout:10000});await page.locator('#pipeline-run').selectOption('1');await expect(page.locator('#pipeline-result')).toContainText('Błąd kompilacji');await expect(page.locator('.pipeline-steps [data-state=skipped]')).toHaveCount(2);await expect(page.locator('.pipeline-flow [data-stage=ci]')).toHaveAttribute('data-state','failure');await expect(page.locator('.pipeline-flow [data-stage=report]')).toHaveAttribute('data-state','success');await expect(page.locator('.pipeline-source')).toHaveAttribute('href',/35979015070$/);await page.getByRole('searchbox').fill('brak-wyniku');await page.getByRole('searchbox').fill('Automatyczne testy');await expect(page.locator('#pipeline-run')).toHaveValue('0');});
+
+test('own HMI demo runs, edits parameters with the keypad and handles alarms', async({page})=>{
+ await page.goto('/');
+ const hmi=page.locator('#hmi-demo');await hmi.scrollIntoViewIfNeeded();
+ await expect(hmi.locator('iframe')).toHaveCount(0);
+ await hmi.getByRole('button',{name:'Ustawienia'}).click();
+ await hmi.locator('[data-edit="cycle"]').click();
+ for(const key of ['9','9','OK'])await hmi.locator(`[data-key="${key}"]`).click();
+ await expect(hmi.locator('.hmi-kp .r')).toContainText('Zakres 2 … 20');
+ await hmi.locator('[data-key="C"]').click();await hmi.locator('[data-key="3"]').click();await hmi.locator('[data-key="OK"]').click();
+ await expect(hmi.locator('[data-edit="cycle"]')).toHaveText('3.0');
+ await hmi.getByRole('button',{name:'Główny'}).click();await hmi.getByRole('button',{name:'START'}).click();
+ await expect(hmi.locator('.hmi-mode')).toHaveText('AUTOMAT');
+ await expect(hmi.locator('[data-hmi="count"]')).not.toHaveText(/^0 /,{timeout:5000});
+ await hmi.getByRole('button',{name:'Alarmy',exact:true}).click();await hmi.getByRole('button',{name:'Otwórz osłonę'}).click();
+ await expect(hmi.locator('.hmi-mode')).toHaveText('STOP');await expect(hmi.locator('.hmi-bell i')).toHaveText('1');
+ await hmi.getByRole('button',{name:'Potwierdź'}).click();await expect(hmi.locator('.hmi-bell i')).toHaveCount(0);
+});
