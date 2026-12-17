@@ -43,7 +43,7 @@ test('SCADA signals, batch comparison and time cursor respond; 3D demo offers vi
  await expect(page.locator('.scada-series')).toHaveCount(5);
  await page.locator('#scada-cursor').fill('60');
  await expect(page.locator('#scada-time')).toHaveText('60 s');
- await expect(page.locator('.scada-caption')).toContainText('nie są danymi produkcyjnymi');
+ await expect(page.locator('.scada-caption')).toHaveCount(0);
  await page.getByRole('button',{name:'Przywróć widok'}).click();
  await expect(page.locator('.scada-series')).toHaveCount(8);
  await page.locator('.simulator-frame').scrollIntoViewIfNeeded();
