@@ -24,8 +24,7 @@ test('automation comes first and all photos and application logos load',async({p
  await expect(page.locator('#projects .project-card').first()).toContainText('Czyszczenie i diagnostyka kanałów form');
  await expect(page.locator('#projects .project-art.has-photo')).toHaveCount(6);
  await expect(page.locator('#support-skills .technology-logo')).toHaveCount(25);
- await expect(page.locator('#automatyka .work-screenshots img')).toHaveCount(2);
- await expect(page.locator('#dema .work-screenshots')).toHaveCount(0);
+ await expect(page.locator('#automatyka .work-screenshots img')).toHaveCount(0);
  await expect(page.locator('.hero-portrait')).toHaveAttribute('alt','Patryk Choiński');
  for(const image of await page.locator('img').all()){
   await image.scrollIntoViewIfNeeded();
@@ -50,7 +49,7 @@ test('SCADA signals, batch comparison and time cursor respond; 3D demo offers vi
  const video=page.locator('.demo-video');
  await video.scrollIntoViewIfNeeded();
  await expect(video).toHaveAttribute('src','./public/video/elipsa-5x.mp4');await expect(page.locator('#dema')).not.toContainText('15-sekundowy');
- await expect(page.locator('.demo-links a')).toHaveCSS('background-color','rgb(194, 249, 112)');
+ for(const link of await page.locator('.demo-links a').all()) await expect(link).toHaveCSS('background-color','rgb(194, 249, 112)');
  await expect(page.locator('#load-simulator')).toHaveCount(0);
  expect(await page.locator('#dema').evaluate(el=>el.querySelector('.demo-video').compareDocumentPosition(el.querySelector('.simulator-frame')) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
  expect(await page.locator('#dema').evaluate(el=>el.querySelector('.simulator-frame').compareDocumentPosition(el.querySelector('.demo-links')) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();

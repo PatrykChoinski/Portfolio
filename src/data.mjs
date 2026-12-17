@@ -61,6 +61,7 @@ export const machines = [
 ];
 export const interactiveDemos={
  visu:{title:'Ruch maszyny w 3D',video:'./public/video/elipsa-5x.mp4',url:'https://patrykchoinski.github.io/Promasz-Visu3D/?kiosk=1',repo:'PatrykChoinski/Promasz-Visu3D'},
+ hmi:{title:'Panel HMI linii do palet',description:'Ekrany panelu operatorskiego Delta DOP-107PV (800×480) odtworzone 1:1 z projektu DIAScreen: nawigacja między ekranami i klawiatura wprowadzania wartości. Podgląd bez połączenia ze sterownikiem.',url:'https://induprogress-app.github.io/AMIX_LiniaDoPalet/HMI/FP6/?kiosk=1'},
  scada:{title:'SCADA mieszalnika — trendy i raporty',description:'Interaktywny podgląd funkcji wykresów z projektu: porównanie przebiegów, wybór sygnałów i śledzenie etapów cyklu. Dane demonstracyjne, bez połączenia z instalacją.',signals:[
  {key:'mixer',name:'Temperatura mieszalnika',unit:'°C',max:120,color:'#ad8be3',axis:'temp'},
  {key:'flap',name:'Temperatura klapy',unit:'°C',max:120,color:'#ff6b9d',axis:'temp'},
@@ -382,10 +383,6 @@ export const site = {
  searchConsoleUrl:'https://search.google.com/search-console?resource_id=https%3A%2F%2Fpatrykchoinski.github.io%2FPortfolio%2F'
 };
 
-export const portfolioScreenshots = [
- {id:'plc-library',title:'Struktura aplikacji PLC',src:'./public/screenshots/plc-library-redacted.png',alt:'Zanonimizowany zrzut edytora PLC z drzewem folderów i kodem Structured Text',caption:'Rzeczywisty widok biblioteki sterowania. Kod jest widoczny. Folder Buffor i jego zawartość są czytelne; nazwy pozostałych folderów zostały zamazane.'},
- {id:'scada-screen',title:'Trendy i raporty procesu',src:'./public/screenshots/scada-trends.png',alt:'Zrzut aplikacji SCADA z trendami i wyborem sygnałów',caption:'Rzeczywisty ekran aplikacji SCADA: trendy procesu i wybór sygnałów.'}
-];
 
 export const githubProfile={username:'PatrykChoinski',activityUrl:'https://github.com/PatrykChoinski?tab=overview',repositories:[{name:'Portfolio',title:'Portfolio'},{name:'Promasz-Visu3D',title:'Wizualizacja maszyny 3D',private:true},{name:'Codesys-CI-CD',title:'Automatyczne testy PLC'}]};
 
