@@ -45,7 +45,6 @@ export function initAnalytics(config=site){
   if(e.target.closest('#scada-demo button'))emit('scada_interaction',{control:'button'});
  });
  let searched=false;document.querySelector('#search')?.addEventListener('input',()=>{if(!searched&&document.querySelector('#search').value.trim()){emit('project_search');if(consent==='granted')searched=true;}});
- let played=false;document.querySelector('.demo-video')?.addEventListener('play',()=>{if(!played){emit('video_start',{video_name:'machine_simulation'});if(consent==='granted')played=true;}});
  document.querySelector('#scada-demo')?.addEventListener('change',()=>emit('scada_interaction',{control:'signal_or_cycle'}));
  const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting&&!seen.has(entry.target.id)&&consent==='granted'){seen.add(entry.target.id);emit('section_view',{section_id:entry.target.id});}},{threshold:0,rootMargin:'-30% 0px -30% 0px'});
  document.querySelectorAll('main>section[id]').forEach(section=>observer.observe(section));

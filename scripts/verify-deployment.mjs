@@ -46,10 +46,9 @@ try{
  await expect(page.locator('.scada-series')).toHaveCount(8);await page.locator('#scada-batch').selectOption('1');await expect(page.locator('.scada-series')).toHaveCount(4);
  await page.locator('.simulator-frame').scrollIntoViewIfNeeded();await expect(page.locator('.simulator-frame')).toBeVisible();
  await expect(page.frameLocator('.simulator-frame').locator('#view canvas')).toBeVisible({timeout:20000});
- await expect(page.locator('video.demo-video')).toHaveJSProperty('readyState',4,{timeout:20000});
  for(const name of ['Patryk-Choinski-CV.pdf','Patryk-Choinski-CV-EN.pdf']){const pdf=await page.request.get(new URL('public/cv/'+name,target).href);if(!pdf.ok()||(await pdf.body()).subarray(0,4).toString()!=='%PDF')throw new Error('CV download failed: '+name);}
  if(errors.length)throw new Error(errors.join('\n'));
- console.log('Published site verified: modules, project filters, details, control diagram, SCADA, simulator, video embed and both CVs.');
+ console.log('Published site verified: modules, project filters, details, control diagram, SCADA, simulator and both CVs.');
 }finally{await browser.close();}
 
 }

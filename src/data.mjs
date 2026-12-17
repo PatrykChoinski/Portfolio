@@ -60,7 +60,7 @@ export const machines = [
  {"id":"operator","preview":{"youtubeId":"zT3msdxHrQw","start":43,"source":"https://www.youtube.com/watch?v=zT3msdxHrQw"},"title":"Maszyna z perspektywy operatora","type":"PANEL OPERATORSKI / HMI","src":"./public/images/operator-panel.jpg","alt":"Dotykowy panel operatorski HMI przy przemysłowej maszynie do opakowań","description":"Parametry, receptury i czytelny interfejs — miejsce, w którym logika sterownika spotyka się z codzienną pracą operatora.","source":"https://www.zemat.com/boxmakers/boxmat-pro/"}
 ];
 export const interactiveDemos={
- visu:{title:'Ruch maszyny w 3D',video:'./public/video/elipsa-5x.mp4',url:'https://patrykchoinski.github.io/Promasz-Visu3D/?kiosk=1',repo:'PatrykChoinski/Promasz-Visu3D'},
+ visu:{title:'Ruch maszyny w 3D',url:'https://patrykchoinski.github.io/Promasz-Visu3D/?kiosk=1&speed=5',repo:'PatrykChoinski/Promasz-Visu3D'},
  hmi:{title:'Panel operatorski HMI',description:'Uproszczona, własna wersja panelu 800×480 w stylu moich projektów HMI: praca automatyczna, sterowanie ręczne, parametry z klawiaturą i walidacją zakresu oraz alarmy z potwierdzaniem. Nazwy i wartości są umowne.'},
  scada:{title:'SCADA mieszalnika — trendy i raporty',description:'Interaktywny podgląd funkcji wykresów z projektu: porównanie przebiegów, wybór sygnałów i śledzenie etapów cyklu. Dane demonstracyjne, bez połączenia z instalacją.',signals:[
  {key:'mixer',name:'Temperatura mieszalnika',unit:'°C',max:120,color:'#ad8be3',axis:'temp'},
