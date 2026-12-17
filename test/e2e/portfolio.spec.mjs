@@ -17,7 +17,7 @@ test('automation comes first and all photos and application logos load',async({p
  await expect(cards).toHaveCount(8);
  for (const card of await cards.all()) {
   await expect(card.locator('figcaption h3')).toHaveCount(1);
-  await expect(card.locator('figcaption p')).toHaveCount(1);
+  await expect(card.locator('figcaption p')).toHaveCount(0);
   expect(await card.evaluate(element => element.querySelector('.equipment-images').getBoundingClientRect().bottom <= element.querySelector('figcaption').getBoundingClientRect().top)).toBeTruthy();
  }
  await expect(page.locator('#support-skills .tags')).toHaveCount(0);
@@ -30,7 +30,7 @@ test('automation comes first and all photos and application logos load',async({p
   await image.scrollIntoViewIfNeeded();
   await expect.poll(()=>image.evaluate(el=>el.complete&&el.naturalWidth>0)).toBeTruthy();
  }
- await expect(page.locator('.gallery-note')).toContainText('Fotografie producentów');
+ await expect(page.locator('.gallery-note')).toHaveCount(0);
 });
 test('SCADA signals, batch comparison and time cursor respond; 3D demo offers video and simulator',async({page})=>{
  await page.goto('/');
@@ -54,7 +54,10 @@ test('SCADA signals, batch comparison and time cursor respond; 3D demo offers vi
  await expect(page.locator('.simulator-frame')).toHaveAttribute('src',/Promasz-Visu3D\/\?kiosk=1&speed=5/);
 });
 
-test('merged projects, IT databases and automation equipment remain in their intended sections',async({page})=>{await page.goto('/');await expect(page.locator('#maszyny')).toHaveCount(0);await expect(page.locator('#skills')).not.toContainText('SQL Server');await expect(page.locator('#skills')).not.toContainText('PostgreSQL');await expect(page.locator('#support-skills')).toContainText('SQL Server');await expect(page.locator('#support-skills')).toContainText('PostgreSQL');await expect(page.locator('#support-skills')).toContainText('Claude');await expect(page.locator('#support-skills')).toContainText('Codex');await expect(page.locator('#support-skills')).toContainText('Three.js');await expect(page.locator('#support-skills')).toContainText('FUXA');await expect(page.locator('#support-skills')).toContainText('Ignition');await expect(page.locator('#projects')).not.toContainText('4000');await expect(page.locator('.equipment-strip figure')).toHaveCount(8);await expect(page.locator('.protocol-logos img')).toHaveCount(6);await expect(page.locator('#projects')).not.toContainText('Energia pod kontrolą');await expect(page.locator('#projects')).not.toContainText('Maszyna w przeglądarce');await expect(page.getByRole('heading',{name:'Ekosystem sterowania.'})).toHaveCount(0);});
+test('merged projects, IT databases and automation equipment remain in their intended sections',async({page})=>{await page.goto('/');await expect(page.locator('#maszyny')).toHaveCount(0);await expect(page.locator('#skills')).not.toContainText('SQL Server');await expect(page.locator('#skills')).not.toContainText('PostgreSQL');await expect(page.locator('#support-skills')).toContainText('SQL Server');await expect(page.locator('#support-skills')).toContainText('PostgreSQL');await expect(page.locator('#support-skills')).toContainText('Claude');await expect(page.locator('#support-skills')).toContainText('Codex');await expect(page.locator('#support-skills')).toContainText('Three.js');await expect(page.locator('#support-skills')).toContainText('FUXA');await expect(page.locator('#support-skills')).toContainText('Ignition');await expect(page.locator('#projects')).not.toContainText('4000');await expect(page.locator('.equipment-strip figure')).toHaveCount(8);const logos=page.locator('.protocol-logos img');
+ await expect(logos).toHaveCount(5);
+ const names=await logos.evaluateAll(images=>images.flatMap(img=>img.alt.split(', ')));
+ expect(names).toEqual(['EtherCAT','CANopen','EtherNet/IP','Modbus TCP','Modbus RTU','OPC UA']);await expect(page.locator('#projects')).not.toContainText('Energia pod kontrolą');await expect(page.locator('#projects')).not.toContainText('Maszyna w przeglądarce');await expect(page.getByRole('heading',{name:'Ekosystem sterowania.'})).toHaveCount(0);});
 
 test('Actions replay animates real steps and preserves the failed run outcome',async({page})=>{await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/');await expect(page.locator('#pipeline-result')).toContainText('powodzeniem');await page.locator('#pipeline-demo').scrollIntoViewIfNeeded();await expect(page.locator('.pipeline-steps [data-state=running]')).toHaveCount(1);await page.getByRole('button',{name:'Odtwórz Actions ▶'}).click();await expect(page.locator('.pipeline-steps [data-state=running]')).toHaveCount(1);await expect(page.locator('#pipeline-result')).toContainText('powodzeniem',{timeout:10000});await page.locator('#pipeline-run').selectOption('1');await expect(page.locator('#pipeline-result')).toContainText('Błąd kompilacji');await expect(page.locator('.pipeline-steps [data-state=skipped]')).toHaveCount(2);await expect(page.locator('.pipeline-flow [data-stage=ci]')).toHaveAttribute('data-state','failure');await expect(page.locator('.pipeline-flow [data-stage=report]')).toHaveAttribute('data-state','success');await expect(page.locator('.pipeline-source')).toHaveAttribute('href',/35979015070$/);await page.getByRole('searchbox').fill('brak-wyniku');await page.getByRole('searchbox').fill('Automatyczne testy');await expect(page.locator('#pipeline-run')).toHaveValue('0');});
 
@@ -74,4 +77,8 @@ test('own HMI demo runs, edits parameters with the keypad and handles alarms', a
  await hmi.getByRole('button',{name:'Alarmy',exact:true}).click();await hmi.getByRole('button',{name:'Otwórz osłonę'}).click();
  await expect(hmi.locator('.hmi-mode')).toHaveText('STOP');await expect(hmi.locator('.hmi-bell i')).toHaveText('1');
  await hmi.getByRole('button',{name:'Potwierdź'}).click();await expect(hmi.locator('.hmi-bell i')).toHaveCount(0);
+ await hmi.getByRole('button',{name:'Ręczne'}).click();await hmi.getByRole('button',{name:/Obrzynarka/}).click();
+ await hmi.locator('[data-out="motor"]').click();await expect(hmi.locator('[data-dev="1:motor"] b')).toHaveText('50 Hz');
+ await hmi.getByRole('button',{name:'Ustawienia'}).click();await hmi.locator('[data-lang="en"]').click();
+ await expect(hmi.getByRole('button',{name:'Settings'})).toHaveAttribute('aria-current','true');await expect(hmi.locator('.hmi-flag')).toHaveText('EN');
 });

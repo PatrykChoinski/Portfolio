@@ -13,3 +13,5 @@ footer{flex-wrap:wrap;gap:18px}footer button{background:none;border:0;color:var(
 .project-art.has-photo>img{padding:12px;object-fit:contain}.project-art.has-photo>iframe{background:#17221d}.project-details{border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--lime);padding:8px 12px;margin:0 0 14px;font:inherit;font-size:12px;cursor:pointer}.project-details:hover{border-color:var(--lime)}
 
 .info-page a:is([href^="https://"],[href^="http://"],[href^="mailto:"],[href^="tel:"]){color:var(--lime)}
+
+.protocol-logos{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:24px;margin:10px 0 0}.protocol-logos img{flex:1 1 0;min-width:0;height:72px;object-fit:contain;background:#fff;border-radius:10px;padding:10px 14px;box-sizing:border-box}@media(max-width:620px){.protocol-logos{gap:6px}.protocol-logos img{height:44px;padding:5px}}

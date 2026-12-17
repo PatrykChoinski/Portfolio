@@ -21,3 +21,11 @@ test('HMI demo alarms stop the machine and block start until acknowledged',()=>{
  assert.equal(s.running,false);assert.ok(startHmi(s).error);
  s=ackHmiAlarms(s);assert.equal(startHmi(s).running,true);assert.equal(stopHmi(s).step,-1);
 });
+test('HMI demo shows device states, manual outputs and translations',async()=>{
+ const {hmiDevice,toggleHmiOutput,hmiText}=await import('../src/hmi-demo.mjs');
+ let s=createHmiState();const saw=hmiStations[1].devices[0];
+ assert.deepEqual(hmiDevice(s,1,saw),[false,'0 Hz']);
+ s=toggleHmiOutput(s,1,'motor');assert.deepEqual(hmiDevice(s,1,saw),[true,'50 Hz']);
+ assert.ok(toggleHmiOutput(startHmi(s),1,'motor').error);assert.deepEqual(startHmi(s).out,{});
+ assert.equal(hmiText('en','Ustawienia'),'Settings');assert.equal(hmiText('en','Zakres 2 … 20'),'Range 2 … 20');assert.equal(hmiText('pl','Ustawienia'),'Ustawienia');
+});
