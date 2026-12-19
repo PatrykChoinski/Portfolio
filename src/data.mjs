@@ -492,6 +492,10 @@ export const aiWorkflow = {
 };
 export const landing = {
   role: 'Field Application Engineer',
+  simulation: 'SIM',
+  conveyor: 'Przenośnik',
+  running: 'Praca',
+  stopped: 'Pauza',
   diagram: 'Przenośnik z czujnikiem obecności, sterownikiem PLC i panelem HMI',
   play: 'Uruchom przenośnik',
   pause: 'Zatrzymaj przenośnik',

@@ -16,6 +16,6 @@ test('published styles bypass old cached CSS and render the GitHub calendar',asy
  for(const link of await page.locator('link[rel=stylesheet]').all())await expect(link).toHaveAttribute('href',/\.css\?v=[a-f0-9]{12}$/);
  await expect(page.locator('.github-calendar')).toHaveCSS('display','grid');
  await expect(page.locator('.github-stats')).toHaveCSS('display','grid');
- await expect(page.locator('#github .section-head .github-cta')).toHaveCSS('background-color','rgb(255, 121, 62)');
+ await expect(page.locator('#github .section-head .github-cta')).toHaveCSS('background-color','rgb(255, 138, 31)');
  const day=page.locator('.github-day[data-level="4"]').first();await expect(day).toHaveCSS('height','12px');
 });

@@ -1,4 +1,4 @@
-body { --gutter: clamp(20px,5vw,80px); --paper:#f6f5f0; --ink:#191a1c; --orange:#ff601e; }
+body { --gutter: clamp(20px,5vw,80px); }
 header, main>section, footer { max-width:1360px; padding-inline:var(--gutter); }
 header {
   background:var(--bg); box-shadow:0 0 0 100vmax var(--bg);
@@ -7,39 +7,40 @@ header {
 header .header-identity { display:contents }
 header .brand { display:flex; align-items:center; gap:10px; font-size:19px; letter-spacing:-.8px; white-space:nowrap }
 header .header-contacts { order:2 }
-header .header-contacts a { background:transparent; border-radius:50%; width:32px; height:32px }
+header .header-contacts a { background:var(--surface); border-radius:50%; width:32px; height:32px }
 header nav { display:flex; gap:clamp(14px,2vw,34px); font-weight:500; white-space:nowrap }
 nav span { margin-left:3px }
 .hero {
-  background:var(--paper); color:var(--ink); box-shadow:0 0 0 100vmax var(--paper);
+  color:var(--text);
   clip-path:inset(0 -100vmax); padding:clamp(30px,3vw,54px) var(--gutter) 48px;
   grid-template-columns:1.04fr 1fr; gap:32px 0;
 }
 .hero .line-demo { width:100%; height:auto; display:block }
 .eyebrow { font:600 11px/1.5 Consolas,monospace; text-transform:uppercase; letter-spacing:1.6px }
-.hero .eyebrow { color:var(--ink); margin:0 0 22px }
-.eyebrow::before { content:""; display:inline-block; width:24px; height:3px; margin:0 12px 3px 0; background:var(--orange) }
-.hero h1 { font:700 min(6.6vw,92px)/1 Arial,sans-serif; letter-spacing:-.065em; margin:0 }
-.hero h1 span { color:var(--orange) }
-.hero .intro { font-size:clamp(16px,1.4vw,20px); max-width:45ch; color:#515258; line-height:1.6; margin:24px 0 0 }
+.hero .eyebrow { color:var(--text); margin:0 0 22px }
+.eyebrow::before { content:""; display:inline-block; width:24px; height:3px; margin:0 12px 3px 0; background:var(--accent) }
+.hero h1 { font:700 min(6.35vw,88px)/1.01 var(--ui); letter-spacing:-.065em; margin:0 }
+.hero h1 span { color:var(--accent) }
+.hero .intro { font-size:clamp(16px,1.4vw,20px); max-width:45ch; color:var(--muted); line-height:1.6; margin:24px 0 0 }
 .hero .actions { gap:12px; margin-top:28px }
-.hero .button { border:1px solid #babbb7; color:var(--ink); font-size:14px; padding:12px 21px; gap:22px; border-radius:8px; line-height:24px }
+.hero .button { border:1px solid var(--line); color:var(--text); font-size:14px; padding:12px 21px; gap:22px; border-radius:8px; line-height:24px }
 .hero .button span { font-size:20px; color:inherit }
-.hero .primary { background:var(--orange); border-color:var(--orange) }
-.hero .button:hover { background:var(--ink); color:white; border-color:var(--ink) }
+.hero .secondary { background:var(--surface) }
+.hero .primary { color:var(--bg); background:var(--accent); border-color:var(--accent) }
+.hero .button:hover { background:var(--field); color:var(--bg); border-color:var(--field) }
 .shortcuts { grid-column:1/-1; display:grid; grid-template-columns:repeat(3,1fr); gap:16px }
 .shortcuts h2.eyebrow { grid-column:1/-1; display:flex; align-items:center; gap:18px; margin:0 }
 .shortcuts h2::before { display:none }
-.shortcuts h2::after { content:""; height:1px; background:#cfcec9; flex:1 }
-.shortcuts a { display:flex; align-items:center; gap:18px; background:#fff; border:1px solid #deddd7; border-radius:12px; padding:21px }
-.shortcuts svg { width:32px; fill:none; stroke:#e24b0a; stroke-width:1.5; stroke-linejoin:round }
+.shortcuts h2::after { content:""; height:1px; background:var(--line); flex:1 }
+.shortcuts a { display:flex; align-items:center; gap:18px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:21px }
+.shortcuts svg { width:32px; fill:none; stroke:var(--accent); stroke-width:1.5; stroke-linejoin:round }
 .shortcuts strong { font-size:19px; letter-spacing:-.6px }
-.shortcuts small { display:block; color:#606064 }
-.shortcuts span { margin-left:auto; font-size:22px }
-.shortcuts a:hover { border-color:var(--orange); box-shadow:0 5px 16px #211d1410 }
+.shortcuts small { display:block; color:var(--muted) }
+.shortcuts span { margin-left:auto; font-size:22px; color:var(--muted) }
+.shortcuts a:hover { background:var(--raised); border-color:var(--accent); box-shadow:0 5px 16px #0002 }
 .section { padding:72px var(--gutter); border-top:1px solid var(--line) }
 .section h2 { font-size:clamp(32px,4vw,60px); line-height:1.08; letter-spacing:-.055em }
-.section .eyebrow { color:var(--lime) }
+.section .eyebrow { color:var(--accent) }
 .project-card, .section .skill, .software-group, dialog { border-radius:14px; background-color:var(--surface) }
 .author { width:160px; margin:32px 0 0 }
 .author img { border-radius:12px; object-fit:contain; height:auto }
@@ -69,13 +70,21 @@ nav span { margin-left:3px }
   html { scroll-padding-top:145px }
   .hero .button { font-size:13px; gap:6px; padding:9px }
 }
-.line-demo { position:relative; margin:0; --cycle:4s }
+ .line-demo {
+  position:relative; margin:0; --cycle:4s; background:var(--screen);
+  border:1px solid var(--line); border-radius:18px; overflow:hidden;
+}
+.line-demo figcaption { display:flex; align-items:center; gap:10px; padding:10px 14px; background:var(--surface); font-size:14px }
+.line-demo figcaption b { background:var(--field); color:var(--bg); padding:3px 10px; border-radius:20px; font:700 12px/1.6 Consolas,monospace }
+.line-state { margin-left:auto; color:var(--muted); font-size:12px }
+.line-state::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:6px; background:#49dbb3 }
+.paused .line-state::before { background:#ffb547 }
 .line-demo svg { width:100%; display:block }
 .motion-control {
-  position:absolute; bottom:4%; right:2%; width:36px; height:36px;
-  background:var(--ink); color:white; border:0; border-radius:50%; font-weight:700
+  width:42px; height:32px;
+  background:var(--steel); color:#ffb547; border:0; border-radius:10px; font-weight:700
 }
-.motion-control:hover { background:var(--orange); color:var(--ink) }
+.paused .motion-control,.motion-control:hover { background:var(--accent); color:var(--bg) }
 .parcels { animation:transport var(--cycle) linear infinite }
 .roller { transform-box:fill-box; transform-origin:center; animation:turn 2s linear infinite }
 .roller:not(:last-child) { transform-origin:left bottom }
@@ -137,10 +146,38 @@ main .section { padding-block:clamp(34px,4vw,58px) }
 .integration-layers summary { display:flex; align-items:center; flex-wrap:wrap; gap:6px 16px; padding:16px 20px; cursor:pointer; list-style:none }
 .integration-layers summary::-webkit-details-marker { display:none }
 .integration-layers summary span { color:var(--muted); font:12px Consolas,monospace }
-.integration-layers summary::after { content:'+'; color:var(--lime); margin-left:auto; font:24px/1 monospace }
+.integration-layers summary::after { content:'+'; color:var(--accent); margin-left:auto; font:24px/1 monospace }
 .integration-layers[open] summary::after { content:'−' }
-.integration-layers summary:is(:hover,:focus-visible) { color:var(--lime) }
+.integration-layers summary:is(:hover,:focus-visible) { color:var(--accent) }
 .integration-layers .control-detail { margin:12px }
 @media(prefers-reduced-motion:no-preference) {
   .integration-layers[open] .control-integration { animation:appear .32s ease-out }
+}
+/* Operator controls use the same light selection and orange action as Visu3D. */
+:is(.scada-toolbar select, #pipeline-run, .search input, .filters button[aria-pressed=true]) {
+  background:var(--field); color:var(--bg); border-color:transparent; border-radius:10px;
+}
+.search input::placeholder { color:var(--steel) }
+.filters { background:var(--surface); padding:4px; border-radius:14px }
+.filters button { border-radius:10px; font-size:13px; font-weight:600 }
+.filters button:hover { color:var(--text); background:var(--raised) }
+.filters button[aria-pressed=true]:hover { color:var(--bg); background:white }
+.section :is(.button, .demo-links a, .github-cta, .project-details, .preview-toggle, .scada-toolbar button) { border-radius:10px }
+.project-actions button, .scada-toolbar button { background:var(--raised); border-color:transparent }
+.project-actions .preview-toggle { color:var(--text); background:var(--screen) }
+#projects .tags span { background:var(--screen); color:var(--text); border-radius:6px; border:0 }
+#projects .project-card, #skills .skill, .software-group { border:1px solid var(--line) }
+#projects .project-card:hover { border-color:#5985a8 }
+#simulator-slot .simulator-frame { border-radius:16px; background:var(--screen) }
+#dema > div[id] { scroll-margin-top:clamp(64px,6vw,92px) }
+.hmi-stage { margin-inline:auto }
+.hmi-panel .hmi-nav button[aria-current=true] { color:var(--bg); background:var(--field) }
+.scada-plot h4 span { color:var(--steel) }
+.control-device[aria-pressed=true] .control-device-icon { stroke:var(--text) }
+#cv .actions .text-link { color:var(--text) }
+.line-demo figcaption { line-height:1.3 }
+@media(max-width:440px) {
+  .line-demo figcaption { padding:8px; gap:7px; font-size:13px }
+  .line-demo figcaption b { padding:2px 6px }
+  .filters button { padding:8px 9px }
 }

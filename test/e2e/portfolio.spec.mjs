@@ -48,7 +48,7 @@ test('SCADA signals, batch comparison and time cursor respond; 3D demo offers vi
  await expect(page.locator('.scada-series')).toHaveCount(8);
  await page.locator('.simulator-frame').scrollIntoViewIfNeeded();
  await expect(page.locator('.demo-video')).toHaveCount(0);await expect(page.locator('#dema')).not.toContainText('15-sekundowy');
- for(const link of await page.locator('.demo-links a').all()) await expect(link).toHaveCSS('background-color','rgb(255, 121, 62)');
+ for(const link of await page.locator('.demo-links a').all()) await expect(link).toHaveCSS('background-color','rgb(255, 138, 31)');
  await expect(page.locator('#load-simulator')).toHaveCount(0);
  expect(await page.locator('#dema').evaluate(el=>el.querySelector('.simulator-frame').compareDocumentPosition(el.querySelector('.demo-links')) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
  await expect(page.locator('.simulator-frame')).toHaveAttribute('src',/Promasz-Visu3D\/\?kiosk=1&speed=5/);
@@ -96,4 +96,11 @@ test('conveyor respects reduced motion and all three demos stay visible',async({
   await expect(page.locator('#'+id)).toBeInViewport();
   for(const other of ['hmi-demo','scada-demo','simulator-slot']) await expect(page.locator('#'+other)).toBeVisible();
  }
+});
+test('Visu3D palette applies to the page, animated panel and shortcuts', async({page})=>{
+ await page.goto('/');
+ await expect(page.locator('body')).toHaveCSS('background-color','rgb(10, 31, 51)');
+ await expect(page.locator('.line-demo figcaption')).toHaveCSS('background-color','rgb(18, 57, 90)');
+ await expect(page.locator('.hero .primary')).toHaveCSS('background-color','rgb(255, 138, 31)');
+ await expect(page.locator('.shortcuts a').first()).toHaveCSS('background-color','rgb(18, 57, 90)');
 });

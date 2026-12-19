@@ -4,7 +4,7 @@ test('contact icons are in the header and CV downloads offer both languages',asy
  await page.goto('/');
  const icons=page.locator('header .header-contacts');await expect(icons.getByRole('link')).toHaveCount(4);
  for(const [label,url] of [['LinkedIn',profile.linkedin],['GitHub',profile.github],['Telefon: '+profile.phone,'tel:'+profile.phone.replaceAll(' ','')],['E-mail: '+profile.email,'mailto:'+profile.email]]){
-  const link=icons.getByRole('link',{name:label,exact:true});await expect(link).toHaveAttribute('href',url);await expect(link.locator('svg')).toHaveCount(1);await expect(link).toHaveCSS('color','rgb(255, 121, 62)');
+  const link=icons.getByRole('link',{name:label,exact:true});await expect(link).toHaveAttribute('href',url);await expect(link.locator('svg')).toHaveCount(1);await expect(link).toHaveCSS('color','rgb(255, 138, 31)');
  }
  await expect(page.locator('#cv a[href^="mailto:"],#cv a[href^="tel:"],#cv a[href^="https:"]')).toHaveCount(0);
  await expect(page.locator('.contact-details')).toHaveCount(0);
