@@ -1,3 +1,4 @@
+import {conveyor, initConveyor} from './conveyor.mjs';
 import {initAds} from './ads.mjs';
 import {initContactLinks} from './contact-links.mjs';
 import {initGithubActivity} from './github-activity.mjs';
@@ -55,7 +56,7 @@ document.querySelector('#start').innerHTML = `
       <a class="button secondary" href="#o-mnie">${landing.about}<span>↓</span></a>
     </div>
   </div>
-  <img class="arm" src="./public/brand/arm.svg" alt="" width="540" height="440" fetchpriority="high">
+  ${conveyor(landing)}
   <div class="shortcuts">
     <h2 class="eyebrow">${landing.demos}</h2>
     ${landing.links.map(([id,title,description],i)=>`<a href="#${id}">
@@ -63,6 +64,11 @@ document.querySelector('#start').innerHTML = `
       <div><strong>${title}</strong><small>${description}</small></div><span aria-hidden="true">↘</span>
     </a>`).join('')}
   </div>`;
+initConveyor(landing);
+document.querySelector('#projekty h2').textContent = landing.projectTitle;
+document.querySelector('#cv h2').textContent = landing.cvTitle;
+document.querySelector('#o-mnie h2').textContent = landing.aboutTitle;
+document.querySelector('#o-mnie p').textContent = landing.bio;
 if (!document.querySelector('.hero-portrait')) {
   document.querySelector('#o-mnie > div').insertAdjacentHTML('beforeend', `
     <figure class="author">
@@ -75,13 +81,53 @@ const softwareRoot = document.querySelector('#support-skills');
 softwareRoot.className = 'software-groups';
 softwareRoot.innerHTML = softwareGroups.map(group => `<div class="software-group"><h4>${escape(group.title)}</h4><div class="software-logos">${group.items.map(name => logoCard(technologyLogos.find(logo => logo.name === name))).join('')}</div></div>`).join('');
 document.querySelector('.support-logos')?.remove();
-document.querySelector('.support-area>h3').textContent = 'Oprogramowanie i IT dla automatyki.';
+document.querySelector('.support-area>h3').textContent = landing.tools;
 if(!document.querySelector('#automatyka')) document.querySelector('#kompetencje').insertAdjacentHTML('beforebegin',`<section id="automatyka" class="section application-areas"><div class="section-head"><div><p class="eyebrow">GŁÓWNY OBSZAR PRACY</p><h2>Aplikacje dla przemysłu.</h2></div><p>PLC, HMI, motion, napędy i pneumatyka.<br>Doświadczenie w różnych typach maszyn.</p></div><div class="application-grid">${applicationAreas.map((area,i)=>`<div><span>${String(i+1).padStart(2,'0')}</span><h3>${area}</h3></div>`).join('')}</div></section>`);
 const aiIcons={"doc": "<path d=\"M6 3h8l4 4v14H6z\"/><path d=\"M14 3v4h4M9 12h6M9 16h6\"/>", "tree": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"4\"/><rect x=\"3\" y=\"17\" width=\"6\" height=\"4\"/><rect x=\"15\" y=\"17\" width=\"6\" height=\"4\"/><path d=\"M12 7v5M6 17v-5h12v5\"/>", "bot": "<rect x=\"5\" y=\"8\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M12 4v4M9 13h.01M15 13h.01M9 16h6\"/>", "board": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"1\"/><path d=\"M9 4v16M15 4v16M5 8h2M11 8h2M11 11h2M17 8h2\"/>", "screen": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"1\"/><path d=\"M8 20h8M12 16v4M7 8h4v4H7zM14 8h3M14 11h3\"/>", "chip": "<rect x=\"7\" y=\"7\" width=\"10\" height=\"10\"/><path d=\"M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4\"/>", "check": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12l3 3 5-6\"/>", "flow": "<rect x=\"3\" y=\"4\" width=\"6\" height=\"5\"/><rect x=\"15\" y=\"15\" width=\"6\" height=\"5\"/><path d=\"M6 9v8h9\"/>", "chart": "<path d=\"M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6\"/>"};const aiIcon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${aiIcons[k]}</svg>`;
-if(!document.querySelector('#praca-z-ai')) document.querySelector('#o-mnie').insertAdjacentHTML('beforebegin',`<section id="praca-z-ai" class="section ai-workflow"><div class="section-head"><div><p class="eyebrow">PRACA Z AI</p><h2>${aiWorkflow.title}</h2></div></div><div class="ai-diagram"><ol class="ai-steps">${aiWorkflow.steps.map(x=>`<li data-step="${x.id}">${aiIcon(x.icon)}<strong>${x.label}</strong><span>${x.tag}</span></li>`).join('')}</ol><div class="ai-loop" aria-label="Pętla"><span>↺ ${aiWorkflow.loop}</span></div></div><div class="ai-extras"><div class="ai-kanban" aria-label="Kanban">${aiWorkflow.kanban.map(c=>`<div><b>${c.label}</b>${Array.from({length:c.agents},()=>`<i>${aiIcon('bot')}</i>`).join('')}<em></em></div>`).join('')}</div><ul class="ai-outputs">${aiWorkflow.outputs.map(o=>`<li>${aiIcon(o.icon)}<span>${o.label}</span></li>`).join('')}</ul></div></section>`);
-if(!document.querySelector('.experience-section')) document.querySelector('#cv').insertAdjacentHTML('beforebegin',`<section class="section experience-section"><div class="section-head"><div><p class="eyebrow">DOŚWIADCZENIE</p><h2>Praktyka inżynierska.</h2></div></div><div class="experience-grid">${experience.map(e=>`<article class="experience-item"><small>${escape(e.period)}</small><h3>${escape(e.role)}</h3><p class="card-sector">${escape(e.company)}</p><p>${escape(e.description)}</p></article>`).join('')}</div></section>`);
+if(!document.querySelector('#praca-z-ai')) document.querySelector('#o-mnie').insertAdjacentHTML('beforebegin',`<section id="praca-z-ai" class="section ai-workflow"><div class="section-head"><div><h2>${aiWorkflow.title}</h2></div></div><div class="ai-diagram"><ol class="ai-steps">${aiWorkflow.steps.map(x=>`<li data-step="${x.id}">${aiIcon(x.icon)}<strong>${x.label}</strong><span>${x.tag}</span></li>`).join('')}</ol><div class="ai-loop" aria-label="Pętla"><span>↺ ${aiWorkflow.loop}</span></div></div><div class="ai-extras"><div class="ai-kanban" aria-label="Kanban">${aiWorkflow.kanban.map(c=>`<div><b>${c.label}</b>${Array.from({length:c.agents},()=>`<i>${aiIcon('bot')}</i>`).join('')}<em></em></div>`).join('')}</div><ul class="ai-outputs">${aiWorkflow.outputs.map(o=>`<li>${aiIcon(o.icon)}<span>${o.label}</span></li>`).join('')}</ul></div></section>`);
+if(!document.querySelector('.experience-section')) document.querySelector('#cv').insertAdjacentHTML('beforebegin',`<section class="section experience-section"><div class="section-head"><div><h2>${landing.career}</h2></div></div><div class="experience-grid">${experience.map((e,i)=>`<article class="experience-item"><small>${escape(e.period)}</small><h3>${escape(e.role)}</h3><p class="card-sector">${escape(e.company)}</p><p>${escape(landing.roles[i])}</p></article>`).join('')}</div></section>`);
 render();
-if(!document.querySelector('#dema')) document.querySelector('#projekty').insertAdjacentHTML('beforebegin',`<section id="dema" class="section demo-section"><div class="section-head"><div><p class="eyebrow">APLIKACJE W DZIAŁANIU</p><h2>${interactiveDemos.visu.title}</h2></div></div><div id="simulator-slot"><iframe class="simulator-frame" src="${interactiveDemos.visu.url}" title="Interaktywny symulator Visu3D" loading="lazy" allow="fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe></div><div class="demo-links"><a class="text-link" href="${interactiveDemos.visu.url}" target="_blank" rel="noopener noreferrer">Otwórz aplikację w nowej karcie ↗</a></div><div class="section-head"><div><p class="eyebrow">HMI / PANEL OPERATORSKI</p><h2>${interactiveDemos.hmi.title}</h2></div></div><div id="hmi-demo"></div><div class="section-head"><div><p class="eyebrow">SCADA / DANE PROCESOWE</p><h2>${interactiveDemos.scada.title}</h2></div></div><div id="scada-demo"></div></section>`);
+if(!document.querySelector('#dema')) document.querySelector('#projekty').insertAdjacentHTML('beforebegin',`<section id="dema" class="section demo-section">
+  <div class="demo-head">
+    <h2>${interactiveDemos.visu.title}</h2>
+    <div class="demo-switch">
+      ${landing.links.map(([id,label])=>`<a href="#${id}" aria-controls="${id}">${label}</a>`).join('')}
+    </div>
+  </div>
+  <div id="simulator-slot"><iframe class="simulator-frame" src="${interactiveDemos.visu.url}" title="Interaktywny symulator Visu3D" loading="lazy" allow="fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe><div class="demo-links"><a class="text-link" href="${interactiveDemos.visu.url}" target="_blank" rel="noopener noreferrer">Otwórz aplikację w nowej karcie ↗</a></div></div>
+  <div id="hmi-demo"></div>
+  <div id="scada-demo"></div>
+</section>`);
+
+const demos = document.querySelector('#dema');
+function selectDemo(initial = false) {
+  const id = location.hash.slice(1);
+  const target = landing.links.find(([key])=>key===id);
+  if (!initial && !target && id !== 'dema') return;
+  const active = target?.[0] ?? landing.links[0][0];
+  const titles = {
+    'simulator-slot': interactiveDemos.visu.title,
+    'hmi-demo': interactiveDemos.hmi.title,
+    'scada-demo': interactiveDemos.scada.title
+  };
+  demos.querySelector('h2').textContent = titles[active];
+  for (const link of demos.querySelectorAll('.demo-switch a')) {
+    const panel = document.getElementById(link.getAttribute('aria-controls'));
+    panel.hidden = panel.id !== active;
+    link.setAttribute('aria-current',String(!panel.hidden));
+  }
+  if (target) demos.scrollIntoView({behavior:'instant'});
+}
+selectDemo(true);
+window.addEventListener('hashchange',()=>selectDemo());
+document.querySelectorAll('.shortcuts a,.demo-switch a').forEach(link=>{
+  link.addEventListener('click',event=>{
+    if (location.hash === link.hash) {
+      event.preventDefault();
+      selectDemo();
+    }
+  });
+});
 fetch('./public/visu3d-version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(!v?.sha)return;const url=`${interactiveDemos.visu.url}&v=${v.sha.slice(0,7)}`;document.querySelectorAll('.simulator-frame').forEach(f=>f.src=url);document.querySelectorAll(`.demo-links a[href^="${interactiveDemos.visu.url.split('?')[0]}"]`).forEach(a=>a.href=url);}).catch(()=>{});
 initScada(document.querySelector('#scada-demo'));
 initHmi(document.querySelector('#hmi-demo'));

@@ -346,12 +346,6 @@ export const equipment = [
   "skillGroup": "SCADA i dane procesowe"
  },
  {
-  "name": "Robot przemysłowy",
-  "skillGroup": "Robotyka i elektrotechnika",
-  "src": "./public/equipment/robot.jpg",
-  "source": "https://induprogress.pl/wp-content/uploads/2026/11/DRS40L3SSA.jpg"
- },
- {
   "name": "Switch przemysłowy",
   "skillGroup": "Komunikacja przemysłowa",
   "src": "./public/equipment/industrial-switch.jpg",
@@ -496,6 +490,20 @@ export const aiWorkflow = {
 };
 export const landing = {
   role: 'Field Application Engineer',
+  diagram: 'Przenośnik z czujnikiem obecności, sterownikiem PLC i panelem HMI',
+  play: 'Uruchom przenośnik',
+  pause: 'Zatrzymaj przenośnik',
+  projectTitle: 'Realizacje',
+  aboutTitle: 'O mnie',
+  bio: 'Tworzę sterowanie maszynami do obróbki kamienia, drewna i produkcji opakowań. Łączę program PLC z napędami, pneumatyką i panelem operatora.',
+  career: 'Doświadczenie',
+  roles: [
+    'Programowanie PLC, HMI i sterowania ruchem. Integracja napędów i pneumatyki.',
+    'Wsparcie techniczne w zakresie PLC, HMI, SCADA i napędów.',
+    'Programowanie PLC Mitsubishi i praca przy układach elektrycznych.'
+  ],
+  cvTitle: 'CV po polsku i angielsku',
+  tools: 'Narzędzia i technologie',
   heading: ['Automatyka', 'przemysłowa'],
   intro: 'Programuję sterowniki PLC, synchronizuję ruch osi i projektuję interfejsy HMI oraz systemy SCADA.',
   projects: 'Zobacz projekty',
