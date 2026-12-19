@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 440">
+<defs>
+ <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#deded7"/></pattern>
+ <linearGradient id="paint" x2=".95" y2=".3"><stop stop-color="#ffae56"/><stop offset=".25" stop-color="#ff7425"/><stop offset=".8" stop-color="#fa5212"/><stop offset="1" stop-color="#cb3607"/></linearGradient>
+ <linearGradient id="metal"><stop stop-color="#181a1b"/><stop offset=".26" stop-color="#515459"/><stop offset=".52" stop-color="#292c2f"/><stop offset="1" stop-color="#111214"/></linearGradient>
+ <radialGradient id="shadow"><stop stop-opacity=".32"/><stop offset="1" stop-opacity="0"/></radialGradient>
+ <path id="bolt" d="M-3 -33l2 -3h3l2 3-2 3h-3Z" fill="#969797"/>
+ <g id="joint">
+  <circle r="49" fill="#ad340d"/><circle cy="-2" r="48" fill="url(#paint)"/>
+  <circle r="39" fill="#252729"/><circle r="38" fill="url(#metal)"/>
+  <circle r="27" stroke="#848483" fill="#1c1e20"/><circle r="22" fill="url(#metal)" stroke="#0f1113"/>
+  <circle r="10" stroke="#686969" fill="#242527"/>
+  <use href="#bolt"/><use href="#bolt" transform="rotate(45)"/><use href="#bolt" transform="rotate(90)"/><use href="#bolt" transform="rotate(135)"/><use href="#bolt" transform="rotate(180)"/><use href="#bolt" transform="rotate(225)"/><use href="#bolt" transform="rotate(270)"/><use href="#bolt" transform="rotate(315)"/>
+ </g>
+</defs>
+<path fill="url(#grid)" d="M28 28H504V392H28Z"/>
+<g fill="none" stroke="#bdbeb9"><circle cx="280" cy="210" r="184" stroke-dasharray="4 5"/><path d="M20 28h16m-8-8v16M496 28h16m-8-8v16M20 392h16m-8-8v16M496 392h16m-8-8v16"/></g>
+<ellipse cx="339" cy="392" rx="195" ry="31" fill="url(#shadow)"/>
+<path d="M239 380l28-28h144l29 28v13l-27 10H265l-26-10Z" fill="#17191a"/>
+<path d="M239 380l28-28h144l29 28-27 10H265Z" fill="#444649"/>
+<path fill="url(#metal)" d="M256 378l11-40h144l11 40q-84 23-166 0"/>
+<path fill="url(#paint)" d="M264 344l12-43h124l14 43q-77 21-150 0"/>
+<path fill="#353638" d="M272 315q69 15 134 0l2 7q-69 15-138 0"/>
+<path d="M311 300L388 111q17-43 50-21t12 54l-67 162Z" fill="#ae320b"/>
+<path d="M280 271l83-175 66 44-62 149-75 21Z" fill="url(#paint)"/>
+<path d="M323 228l44-99 31 16-42 101Z" fill="#d93a07" stroke="#ff9d51" stroke-width="2"/>
+<path d="M338 218l32-74 17 8-32 73Z" fill="#252628"/>
+<path d="M397 303c91-98 104-245 10-255-133-15-174 119-256 96" stroke="#212326" stroke-width="14" fill="none"/>
+<path d="M397 300c91-98 104-245 10-255-133-15-174 119-256 96" stroke="#646569" stroke-width="2" fill="none"/>
+<use href="#joint" transform="translate(321 271) scale(1.13)"/>
+<path fill="#ae3108" d="M119 175l23-34 247-78 32 9-9 63-267 75Z"/>
+<path fill="url(#paint)" d="M114 167l258-93 19 75-256 64Z"/>
+<path fill="#ffb167" d="M114 167l19-17 248-87-9 11Z"/>
+<path d="M171 163l154-52 10 32-155 44Z" fill="#f35111" stroke="#dd4308" stroke-width="3"/>
+<path d="M181 187l154-44" stroke="#ffac59" stroke-width="2"/>
+<path d="M279 141l-5 20m14-23-5 20m14-23-5 20" stroke="#25272a" stroke-width="5"/>
+<use href="#joint" transform="translate(384 107) scale(.96)"/>
+<path fill="url(#metal)" d="M105 189h51v59h-51z"/>
+<path fill="url(#paint)" d="M96 181h54v51q-27 9-54 0Z"/>
+<use href="#joint" transform="translate(120 187) scale(.63)"/>
+<path fill="url(#metal)" d="M98 236h51v13h-51zm7 14h37v13h-37zm-8 14h53v20H97z"/>
+<path d="M105 284v14l9 8v14m28-36v14l-9 8v14" fill="none" stroke="#2b2c2d" stroke-width="7"/>
+<g stroke="#ff5b19" fill="none"><path d="M123 320v42m-21-19h42m-21 0h110l36-36" stroke-dasharray="4 4"/><circle cx="123" cy="343" r="11"/><circle cx="123" cy="343" r="2" fill="#ff5b19"/></g>
+</svg>

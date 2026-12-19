@@ -4,7 +4,7 @@ import {initGithubActivity} from './github-activity.mjs';
 import {initControlSystem} from './control-system.mjs';
 import {initMachinePreviews} from './machine-previews.mjs';
 import {initAnalytics} from './analytics.mjs';
-import { softwareGroups, automationOverview, profile, projects, skills, experience, applicationAreas, filterProjects, portrait, machines, technologyLogos, interactiveDemos, equipment, protocols, pipelineRuns, aiWorkflow } from './data.mjs';
+import { landing, softwareGroups, automationOverview, profile, projects, skills, experience, applicationAreas, filterProjects, portrait, machines, technologyLogos, interactiveDemos, equipment, protocols, pipelineRuns, aiWorkflow } from './data.mjs';
 import {initPipeline} from './pipeline-demo.mjs';
 import {initScada} from './scada-demo.mjs';
 import {initHmi} from './hmi-demo.mjs';
@@ -39,11 +39,37 @@ document.querySelector('#projects').addEventListener('click',e=>{const button=e.
 dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 document.querySelector('#year').textContent=new Date().getFullYear();
-const heroMachine=document.querySelector('.hero .machine');
-heroMachine.classList.add('portrait-hero');
-heroMachine.removeAttribute('role');
-heroMachine.removeAttribute('aria-label');
-heroMachine.innerHTML=`<img class="hero-portrait" src="${portrait.src}" alt="${escape(portrait.alt)}" width="460" height="460" fetchpriority="high"><div class="portrait-caption"><div><strong>${profile.name}</strong><span>Field Application Engineer</span></div><span class="live">PLC × HMI × MOTION</span></div>`;
+
+const icons = [
+ 'M12 2 2 7.5v10L12 23l10-5.5v-10ZM2 7.5 12 13l10-5.5M12 13v10M7 5l10 5.5',
+ 'M2 4h20v14H2zM8 22h8m-4-4v4M6 8h4v6H6zm8 1h4m-4 4h4',
+ 'M2 19h20M3 15l5-6 5 4 8-10M16 3h5v5'
+];
+document.querySelector('#start').innerHTML = `
+  <div class="hero-copy">
+    <p class="eyebrow">${landing.role}</p>
+    <h1>${landing.heading[0]}<br>${landing.heading[1]}<span>.</span></h1>
+    <p class="intro">${landing.intro}</p>
+    <div class="actions">
+      <a class="button primary" href="#projekty">${landing.projects}<span>↘</span></a>
+      <a class="button secondary" href="#o-mnie">${landing.about}<span>↓</span></a>
+    </div>
+  </div>
+  <img class="arm" src="./public/brand/arm.svg" alt="" width="540" height="440" fetchpriority="high">
+  <div class="shortcuts">
+    <h2 class="eyebrow">${landing.demos}</h2>
+    ${landing.links.map(([id,title,description],i)=>`<a href="#${id}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[i]}"/></svg>
+      <div><strong>${title}</strong><small>${description}</small></div><span aria-hidden="true">↘</span>
+    </a>`).join('')}
+  </div>`;
+if (!document.querySelector('.hero-portrait')) {
+  document.querySelector('#o-mnie > div').insertAdjacentHTML('beforeend', `
+    <figure class="author">
+      <img class="hero-portrait" src="${portrait.src}" alt="${escape(portrait.alt)}" width="160" height="160" loading="lazy">
+      <figcaption class="portrait-caption">${profile.name}</figcaption>
+    </figure>`);
+}
 const logoCard=logo=>`<div class="technology-logo"><img src="${logo.src}" alt="" width="36" height="36" loading="lazy"><span>${logo.name}</span></div>`;
 const softwareRoot = document.querySelector('#support-skills');
 softwareRoot.className = 'software-groups';

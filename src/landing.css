@@ -1,0 +1,71 @@
+body { --gutter: clamp(20px,5vw,80px); --paper:#f6f5f0; --ink:#191a1c; --orange:#ff601e; }
+header, main>section, footer { max-width:1360px; padding-inline:var(--gutter); }
+header {
+  background:var(--bg); box-shadow:0 0 0 100vmax var(--bg);
+  clip-path:inset(0 -100vmax); height:78px; gap:20px;
+}
+header .header-identity { display:contents }
+header .brand { display:flex; align-items:center; gap:10px; font-size:19px; letter-spacing:-.8px; white-space:nowrap }
+header .header-contacts { order:2 }
+header .header-contacts a { background:transparent; border-radius:50%; width:32px; height:32px }
+header nav { display:flex; gap:clamp(14px,2vw,34px); font-weight:500; white-space:nowrap }
+nav span { margin-left:3px }
+.hero {
+  background:var(--paper); color:var(--ink); box-shadow:0 0 0 100vmax var(--paper);
+  clip-path:inset(0 -100vmax); padding:clamp(30px,3vw,54px) var(--gutter) 48px;
+  grid-template-columns:1.04fr 1fr; gap:32px 0;
+}
+.hero .arm { width:100%; height:auto; display:block }
+.eyebrow { font:600 11px/1.5 Consolas,monospace; text-transform:uppercase; letter-spacing:1.6px }
+.hero .eyebrow { color:var(--ink); margin:0 0 22px }
+.eyebrow::before { content:""; display:inline-block; width:24px; height:3px; margin:0 12px 3px 0; background:var(--orange) }
+.hero h1 { font:700 min(6.6vw,92px)/1 Arial,sans-serif; letter-spacing:-.065em; margin:0 }
+.hero h1 span { color:var(--orange) }
+.hero .intro { font-size:clamp(16px,1.4vw,20px); max-width:45ch; color:#515258; line-height:1.6; margin:24px 0 0 }
+.hero .actions { gap:12px; margin-top:28px }
+.hero .button { border:1px solid #babbb7; color:var(--ink); font-size:14px; padding:12px 21px; gap:22px; border-radius:8px; line-height:24px }
+.hero .button span { font-size:20px; color:inherit }
+.hero .primary { background:var(--orange); border-color:var(--orange) }
+.hero .button:hover { background:var(--ink); color:white; border-color:var(--ink) }
+.shortcuts { grid-column:1/-1; display:grid; grid-template-columns:repeat(3,1fr); gap:16px }
+.shortcuts h2.eyebrow { grid-column:1/-1; display:flex; align-items:center; gap:18px; margin:0 }
+.shortcuts h2::before { display:none }
+.shortcuts h2::after { content:""; height:1px; background:#cfcec9; flex:1 }
+.shortcuts a { display:flex; align-items:center; gap:18px; background:#fff; border:1px solid #deddd7; border-radius:12px; padding:21px }
+.shortcuts svg { width:32px; fill:none; stroke:#e24b0a; stroke-width:1.5; stroke-linejoin:round }
+.shortcuts strong { font-size:19px; letter-spacing:-.6px }
+.shortcuts small { display:block; color:#606064 }
+.shortcuts span { margin-left:auto; font-size:22px }
+.shortcuts a:hover { border-color:var(--orange); box-shadow:0 5px 16px #211d1410 }
+.section { padding:72px var(--gutter); border-top:1px solid var(--line) }
+.section h2 { font-size:clamp(32px,4vw,60px); line-height:1.08; letter-spacing:-.055em }
+.section .eyebrow { color:var(--lime) }
+.project-card, .section .skill, .software-group, dialog { border-radius:14px; background-color:var(--surface) }
+.author { width:160px; margin:32px 0 0 }
+.author img { border-radius:12px; object-fit:contain; height:auto }
+.author figcaption { padding:8px 0; background:none; font-size:15px; font-weight:600 }
+@media(max-width:1000px){
+  header { display:grid; grid-template-columns:1fr auto; height:auto; gap:12px; padding-block:14px }
+  header nav { grid-column:1/-1; grid-row:2; justify-content:space-between; width:100%; flex-wrap:wrap }
+  .shortcuts a { padding:14px; gap:10px }
+  .shortcuts svg { width:24px }
+  .hero .button { padding:10px 12px; gap:10px }
+}
+@media(max-width:760px){
+  .hero { display:flex; flex-direction:column; align-items:stretch; padding-block:40px 32px; gap:12px }
+  .hero h1 { font-size:min(12.9vw,80px) }
+  .hero .arm { max-width:400px; margin:auto }
+  .hero .intro { margin-top:18px }
+  .shortcuts { grid-template-columns:1fr; gap:10px }
+  .shortcuts a { gap:18px; padding:14px 20px }
+  header .brand { font-size:16px; gap:6px }
+  header .brand img { width:36px; height:auto }
+  header .header-contacts a { width:26px; height:26px }
+  header nav { font-size:12px; gap:6px 10px }
+  .section { padding-block:48px }
+}
+@media(max-width:440px){
+  header nav { display:grid; grid-template-columns:repeat(3,1fr); text-align:center }
+  html { scroll-padding-top:145px }
+  .hero .button { font-size:13px; gap:6px; padding:9px }
+}

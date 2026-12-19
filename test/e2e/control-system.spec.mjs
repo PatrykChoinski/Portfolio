@@ -19,7 +19,7 @@ test('control architecture shows every device and supports keyboard selection',a
  }
  await section.locator('[data-device="eb80"]').click();
  await expect(section.getByRole('link',{name:/dokumentacja producenta/})).toHaveAttribute('href',controlSystem.devices.find(d=>d.id==='eb80').source);
- await expect(section.getByRole('link',{name:/dokumentacja producenta/})).toHaveCSS('color','rgb(194, 249, 112)');
+ await expect(section.getByRole('link',{name:/dokumentacja producenta/})).toHaveCSS('color','rgb(255, 121, 62)');
  await expect(section.locator('[aria-pressed="true"]')).toHaveCount(1);
  await expect(page.locator('#automatyka #system-sterowania')).toHaveCount(1);
  await expect(section).not.toContainText('Schemat poglądowy');

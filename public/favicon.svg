@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#101817"/><text x="9" y="43" font-family="sans-serif" font-weight="700" font-size="32" fill="#c2f970">pc</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48">
+ <g fill="#ff702f" transform="translate(9 3) skewX(-12)">
+  <path fill-rule="evenodd" d="M0 0h19a14 14 0 0 1 0 28H10v14H0zm10 9v10h9a5 5 0 0 0 0-10Z"/>
+  <path d="M30 0H55V9H36Q34 3 30 0ZM36 14H44Q35 23 43 32H55V42H39Q30 42 25 30Q36 26 36 14Z"/>
+ </g>
+</svg>

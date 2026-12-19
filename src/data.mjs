@@ -494,3 +494,16 @@ export const aiWorkflow = {
  kanban:[{label:'TODO',agents:0},{label:'WIP',agents:2},{label:'TEST',agents:1},{label:'DONE',agents:0}],
  outputs:[{icon:'flow',label:'Diagramy'},{icon:'screen',label:'Mockupy'},{icon:'chart',label:'Raporty'}]
 };
+export const landing = {
+  role: 'Field Application Engineer',
+  heading: ['Automatyka', 'przemysłowa'],
+  intro: 'Programuję sterowniki PLC, synchronizuję ruch osi i projektuję interfejsy HMI oraz systemy SCADA.',
+  projects: 'Zobacz projekty',
+  about: 'Więcej o mnie',
+  demos: 'Interaktywne aplikacje',
+  links: [
+    ['simulator-slot', 'Symulator 3D', 'Sprawdź trajektorię ruchu'],
+    ['hmi-demo', 'Panel HMI', 'Przetestuj sterowanie'],
+    ['scada-demo', 'System SCADA', 'Porównaj przebiegi']
+  ]
+};

@@ -5,14 +5,14 @@ async function checkAccent(page){
  const links=page.locator(external);expect(await links.count()).toBeGreaterThan(0);
  const incorrect=await links.evaluateAll(els=>els.filter(el=>{
   const css=getComputedStyle(el);
-  return css.color!=='rgb(194, 249, 112)'&&!(css.color==='rgb(20, 32, 24)'&&css.backgroundColor==='rgb(194, 249, 112)');
+  return css.color!=='rgb(255, 121, 62)'&&!(css.color==='rgb(20, 32, 24)'&&css.backgroundColor==='rgb(255, 121, 62)');
  }).map(el=>el.textContent.trim()));
  expect(incorrect).toEqual([]);
 }
-test('all outgoing links share the lime accent on the site and information pages',async({page})=>{
+test('all outgoing links share the orange accent on the site and information pages',async({page})=>{
  for(const path of ['/','/prywatnosc.html','/statystyki.html']){await page.goto(path);await checkAccent(page);}
  await page.goto('/');await page.getByRole('button',{name:'Szczegóły: PLC z automatyczną weryfikacją'}).click();await checkAccent(page);
- for(const link of await page.locator('.demo-links a').all()) await expect(link).toHaveCSS('background-color','rgb(194, 249, 112)');
+ for(const link of await page.locator('.demo-links a').all()) await expect(link).toHaveCSS('background-color','rgb(255, 121, 62)');
 });
 test('CV has a complete portrait and three working professional destinations',async({page})=>{
  await page.goto('/public/cv/index.html');

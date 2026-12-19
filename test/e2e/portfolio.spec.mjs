@@ -48,7 +48,7 @@ test('SCADA signals, batch comparison and time cursor respond; 3D demo offers vi
  await expect(page.locator('.scada-series')).toHaveCount(8);
  await page.locator('.simulator-frame').scrollIntoViewIfNeeded();
  await expect(page.locator('.demo-video')).toHaveCount(0);await expect(page.locator('#dema')).not.toContainText('15-sekundowy');
- for(const link of await page.locator('.demo-links a').all()) await expect(link).toHaveCSS('background-color','rgb(194, 249, 112)');
+ for(const link of await page.locator('.demo-links a').all()) await expect(link).toHaveCSS('background-color','rgb(255, 121, 62)');
  await expect(page.locator('#load-simulator')).toHaveCount(0);
  expect(await page.locator('#dema').evaluate(el=>el.querySelector('.simulator-frame').compareDocumentPosition(el.querySelector('.demo-links')) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
  await expect(page.locator('.simulator-frame')).toHaveAttribute('src',/Promasz-Visu3D\/\?kiosk=1&speed=5/);
