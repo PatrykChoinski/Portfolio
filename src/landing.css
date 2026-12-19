@@ -88,13 +88,6 @@ nav span { margin-left:3px }
 @keyframes sense { 0%,73% { opacity:1 } 27.4% { opacity:.15 } }
 @keyframes detect { 0%,73% { transform:scaleY(.09) } 27.4% { transform:scaleY(1) } }
 @keyframes plot { from { stroke-dashoffset:240 } to { stroke-dashoffset:0 } }
-.demo-head,.demo-switch { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
-.demo-head { justify-content:space-between; margin-bottom:28px }
-.demo-head h2 { margin:0 }
-.demo-switch { gap:3px; border-radius:10px; padding:4px; background:#0f1011 }
-.demo-switch a { padding:9px 16px; border-radius:7px; font-size:14px; font-weight:600 }
-.demo-switch a[aria-current=true] { background:var(--lime); color:#191a1c }
-#dema>[hidden] { display:none }
 main .section { padding-block:clamp(34px,4vw,58px) }
 .section .section-head { margin-bottom:28px }
 #o-mnie { grid-template-columns:160px 1fr; gap:36px; align-items:center }
@@ -111,12 +104,10 @@ main .section { padding-block:clamp(34px,4vw,58px) }
 }
 @media(max-width:650px){
   #o-mnie { grid-template-columns:1fr; gap:12px }
-  .demo-switch { width:100%; justify-content:space-between }
-  .demo-switch a { font-size:12px; padding:9px 4px; flex:auto; text-align:center }
   header nav { max-width:none }
 }
 @media(prefers-reduced-motion:no-preference){
-  #dema>div:not(.demo-head,[hidden]), .project-card { animation:appear .38s ease-out }
+  .project-card { animation:appear .38s ease-out }
   .shortcuts svg,.shortcuts span,.button span,#skills .equipment-images img { transition:transform .28s ease }
   .shortcuts a:hover svg,#skills .skill:hover img { transform:scale(1.09) }
   .shortcuts a:hover span,.hero .button:hover span { transform:translate(3px,3px) }
@@ -125,3 +116,31 @@ main .section { padding-block:clamp(34px,4vw,58px) }
   }
 }
 @keyframes appear { from { opacity:.25; transform:translateY(12px) } to { opacity:1; transform:none } }
+
+#dema>h2 { margin:0 0 24px }
+#dema>div+h2 { padding-top:40px; margin-top:42px; border-top:1px solid var(--line) }
+#projects { gap:20px }
+@media(min-width:1050px) {
+  #projects { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+#projects .project-card:not(.pipeline-project) { display:flex; flex-direction:column; min-width:0 }
+#projects .project-art.has-photo { height:auto; aspect-ratio:16/9 }
+#projects .card-body { padding:18px; display:flex; flex-direction:column; gap:14px; flex:1 }
+#projects .card-body h3 { font-size:20px; line-height:1.22; margin:0 }
+#projects .tags { margin:0; gap:5px }
+#projects .tags span { font-size:11px; padding:3px 7px }
+.project-actions { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:auto }
+.project-actions button { margin:0; padding:7px 9px }
+.project-actions .project-details { font-weight:600; font-size:13px }
+#project-dialog { max-height:85dvh; overflow:auto }
+.integration-layers { margin:16px 0; border:1px solid var(--line); border-radius:12px; background:var(--surface) }
+.integration-layers summary { display:flex; align-items:center; flex-wrap:wrap; gap:6px 16px; padding:16px 20px; cursor:pointer; list-style:none }
+.integration-layers summary::-webkit-details-marker { display:none }
+.integration-layers summary span { color:var(--muted); font:12px Consolas,monospace }
+.integration-layers summary::after { content:'+'; color:var(--lime); margin-left:auto; font:24px/1 monospace }
+.integration-layers[open] summary::after { content:'−' }
+.integration-layers summary:is(:hover,:focus-visible) { color:var(--lime) }
+.integration-layers .control-detail { margin:12px }
+@media(prefers-reduced-motion:no-preference) {
+  .integration-layers[open] .control-integration { animation:appear .32s ease-out }
+}

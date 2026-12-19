@@ -386,7 +386,9 @@ export const automationOverview = {
 };
 
 export const controlSystem = {
- title:'Od ERP do urządzeń maszyny.',
+ title:'Sterowanie maszyną',
+ integrationTitle:'Systemy nadrzędne i sieć',
+ integrationInfo:'SCADA · IT/OT · MES · ERP',
  networks:[{id:'ethernet',label:'Ethernet',description:'Sieć IT/OT, SCADA, HMI i PLC'},{id:'ethercat',label:'EtherCAT',description:'PLC → serwonapędy → wyspa EB80 → falowniki'},{id:'modbus',label:'Modbus RTU / RS-485',description:'PLC ↔ regulator temperatury'}],
  layers:[
   {id:'enterprise',title:'Zarządzanie produkcją i przedsiębiorstwem',y:8,devices:[

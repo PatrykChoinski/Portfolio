@@ -10,6 +10,11 @@ test('control architecture shows every device and supports keyboard selection',a
  await expect(section.locator('[data-device^="inverter-"][data-network="ethercat"]')).toHaveCount(2);
  await expect(section.locator('[data-device="temperature"]')).toHaveAttribute('data-network','modbus');
  await expect(section.locator('[data-network="modbus"].control-device')).toHaveCount(1);
+ const summary=section.locator('summary');
+ await expect(section.locator('.control-integration')).toBeHidden();
+ await expect(section.locator('.control-field')).toBeVisible();
+ await summary.focus();await page.keyboard.press('Enter');
+ await expect(section.locator('.control-integration')).toBeVisible();
  for(const device of devices){
   const button=section.locator(`[data-device="${device.id}"]`);
   await button.focus();await page.keyboard.press('Enter');
@@ -30,10 +35,16 @@ test('control architecture shows every device and supports keyboard selection',a
  await expect(section.locator('.control-legend>div')).toHaveCount(3);
  const outside=await section.locator('[data-device]').evaluateAll(els=>els.filter(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return r.left<p.left||r.right>p.right||r.top<p.top||r.bottom>p.bottom}).map(el=>el.dataset.device));
  expect(outside).toEqual([]);
+ await section.locator('[data-device="erp"]').click();
+ await summary.click();
+ await expect(section.locator('.control-integration')).toBeHidden();
+ await expect(section.locator('[data-device="plc"]')).toHaveAttribute('aria-pressed','true');
+ await expect(section.locator('#control-detail')).toBeVisible();
 });
 test('control architecture fits mobile and remains readable without JavaScript',async({page,browser})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/#system-sterowania');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ await page.locator('.integration-layers summary').click();
  for (const wires of await page.locator('.control-wires').all()) await expect(wires).toBeHidden();
  await page.locator('[data-device="temperature"]').click();await expect(page.locator('#control-detail')).toContainText('PID');
  for(const card of await page.locator('.control-device').all()){const box=await card.boundingBox();expect(box.width).toBeGreaterThan(130);expect(box.height).toBeGreaterThanOrEqual(150);}

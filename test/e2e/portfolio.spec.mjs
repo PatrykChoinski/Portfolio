@@ -34,7 +34,6 @@ test('automation comes first and all photos and application logos load',async({p
 });
 test('SCADA signals, batch comparison and time cursor respond; 3D demo offers video and simulator',async({page})=>{
  await page.goto('/');
- await page.locator('.demo-switch a[href="#scada-demo"]').click();
  await page.locator('#scada-demo').scrollIntoViewIfNeeded();
  await expect(page.locator('.scada-plot')).toHaveCount(4);
  await expect(page.locator('.scada-series')).toHaveCount(8);
@@ -47,7 +46,6 @@ test('SCADA signals, batch comparison and time cursor respond; 3D demo offers vi
  await expect(page.locator('.scada-caption')).toHaveCount(0);
  await page.getByRole('button',{name:'Przywróć widok'}).click();
  await expect(page.locator('.scada-series')).toHaveCount(8);
- await page.locator('.demo-switch a[href="#simulator-slot"]').click();
  await page.locator('.simulator-frame').scrollIntoViewIfNeeded();
  await expect(page.locator('.demo-video')).toHaveCount(0);await expect(page.locator('#dema')).not.toContainText('15-sekundowy');
  for(const link of await page.locator('.demo-links a').all()) await expect(link).toHaveCSS('background-color','rgb(255, 121, 62)');
@@ -65,7 +63,6 @@ test('Actions replay animates real steps and preserves the failed run outcome',a
 
 test('own HMI demo runs, edits parameters with the keypad and handles alarms', async({page})=>{
  await page.goto('/');
- await page.locator('.demo-switch a[href="#hmi-demo"]').click();
  const hmi=page.locator('#hmi-demo');await hmi.scrollIntoViewIfNeeded();
  await expect(hmi.locator('iframe')).toHaveCount(0);
  await hmi.getByRole('button',{name:'Ustawienia'}).click();
@@ -85,7 +82,7 @@ test('own HMI demo runs, edits parameters with the keypad and handles alarms', a
  await hmi.getByRole('button',{name:'Ustawienia'}).click();await hmi.locator('[data-lang="en"]').click();
  await expect(hmi.getByRole('button',{name:'Settings'})).toHaveAttribute('aria-current','true');await expect(hmi.locator('.hmi-flag')).toHaveText('EN');
 });
-test('conveyor respects reduced motion and demo shortcuts switch panels',async({page})=>{
+test('conveyor respects reduced motion and all three demos stay visible',async({page})=>{
  await page.goto('/');
  const line=page.locator('.line-demo .parcels');
  await expect(line).toHaveCSS('animation-play-state','paused');
@@ -94,11 +91,9 @@ test('conveyor respects reduced motion and demo shortcuts switch panels',async({
  await page.getByRole('button',{name:'Zatrzymaj przenośnik'}).click();
  await expect(line).toHaveCSS('animation-play-state','paused');
  await expect(page.locator('#skills')).not.toContainText('Robotyka');
- await page.locator('.shortcuts a[href="#hmi-demo"]').click();
- await expect(page.locator('#hmi-demo')).toBeVisible();
- await expect(page.locator('#simulator-slot')).toBeHidden();
- await page.locator('.demo-switch a[href="#scada-demo"]').click();
- await expect(page.locator('#scada-demo')).toBeVisible();
- await page.goBack();
- await expect(page.locator('#hmi-demo')).toBeVisible();
+ for(const id of ['hmi-demo','scada-demo','simulator-slot']){
+  await page.locator(`.shortcuts a[href="#${id}"]`).click();
+  await expect(page.locator('#'+id)).toBeInViewport();
+  for(const other of ['hmi-demo','scada-demo','simulator-slot']) await expect(page.locator('#'+other)).toBeVisible();
+ }
 });

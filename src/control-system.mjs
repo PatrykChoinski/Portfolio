@@ -34,14 +34,25 @@ function integrationDiagram() {
 export function initControlSystem() {
  let root = document.querySelector('#system-sterowania');
  if (!root) {
-  document.querySelector('#automatyka').insertAdjacentHTML('beforeend', `<div id="system-sterowania" class="control-section"><div class="section-head"><div><p class="eyebrow">ARCHITEKTURA AUTOMATYKI</p><h3 class="control-title">${system.title}</h3></div></div><p class="control-hint">Wybierz element, aby zobaczyć jego rolę.</p>${integrationDiagram()}<div class="control-diagram control-field" role="group" aria-label="Schemat systemu sterowania"><svg class="control-wires" viewBox="0 0 1120 415" aria-hidden="true"><g class="wire-ethernet"><path d="M530 0V25M270 85H400"/></g><g class="wire-ethercat"><path d="M530 145V195H105V235M175 310H205M345 310H375M515 310H575M755 310H800M930 310H960"/></g><g class="wire-modbus"><path d="M660 85H850"/></g><text x="305" y="74">Ethernet</text><text x="685" y="74">Modbus RTU / RS-485</text><text x="105" y="405" class="control-wire-note">SERWONAPĘDY + WYSPA ZAWOROWA</text><text x="825" y="405" class="control-wire-note">NAPĘDY SILNIKÓW</text></svg>${system.devices.map(device => deviceButton(device,415)).join('')}</div><div class="control-legend">${system.networks.map(network => `<div data-network="${network.id}"><i aria-hidden="true"></i><strong>${network.label}</strong><span>${network.description}</span></div>`).join('')}</div><div id="control-detail" class="control-detail" aria-live="polite" aria-atomic="true"></div></div>`);
+  document.querySelector('#automatyka').insertAdjacentHTML('beforeend', `<div id="system-sterowania" class="control-section"><div class="section-head"><div><p class="eyebrow">ARCHITEKTURA AUTOMATYKI</p><h3 class="control-title">${system.title}</h3></div></div><p class="control-hint">Wybierz element, aby zobaczyć jego rolę.</p><details class="integration-layers">
+    <summary><strong>${system.integrationTitle}</strong><span>${system.integrationInfo}</span></summary>
+    ${integrationDiagram()}
+  </details>
+  <div class="control-diagram control-field" role="group" aria-label="Schemat systemu sterowania"><svg class="control-wires" viewBox="0 0 1120 415" aria-hidden="true"><g class="wire-ethernet"><path d="M530 0V25M270 85H400"/></g><g class="wire-ethercat"><path d="M530 145V195H105V235M175 310H205M345 310H375M515 310H575M755 310H800M930 310H960"/></g><g class="wire-modbus"><path d="M660 85H850"/></g><text x="305" y="74">Ethernet</text><text x="685" y="74">Modbus RTU / RS-485</text><text x="105" y="405" class="control-wire-note">SERWONAPĘDY + WYSPA ZAWOROWA</text><text x="825" y="405" class="control-wire-note">NAPĘDY SILNIKÓW</text></svg>${system.devices.map(device => deviceButton(device,415)).join('')}</div><div class="control-legend">${system.networks.map(network => `<div data-network="${network.id}"><i aria-hidden="true"></i><strong>${network.label}</strong><span>${network.description}</span></div>`).join('')}</div><div id="control-detail" class="control-detail" aria-live="polite" aria-atomic="true"></div></div>`);
   root = document.querySelector('#system-sterowania');
  }
+ const layers = root.querySelector('.integration-layers');
+ const detail = root.querySelector('#control-detail');
  const select = id => {
   const device = allDevices.find(item => item.id === id);
   root.querySelectorAll('[data-device]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.device === id)));
-  root.querySelector('#control-detail').innerHTML = `<div><p class="eyebrow">${device.tag}</p><h3>${device.name}</h3></div><div><p>${device.description}</p>${device.source ? `<a href="${escape(device.source)}" target="_blank" rel="noopener noreferrer">Interfejs EtherCAT EB80 — dokumentacja producenta ↗</a>` : ''}</div>`;
+  if (layers.querySelector('[aria-pressed="true"]')) layers.append(detail);
+  else root.append(detail);
+  detail.innerHTML = `<div><p class="eyebrow">${device.tag}</p><h3>${device.name}</h3></div><div><p>${device.description}</p>${device.source ? `<a href="${escape(device.source)}" target="_blank" rel="noopener noreferrer">Interfejs EtherCAT EB80 — dokumentacja producenta ↗</a>` : ''}</div>`;
  };
  root.querySelectorAll('[data-device]').forEach(button => button.addEventListener('click', () => select(button.dataset.device)));
+ layers.addEventListener('toggle', () => {
+  if (!layers.open && layers.contains(detail)) select('plc');
+ });
  select('plc');
 }

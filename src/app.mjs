@@ -20,7 +20,16 @@ function render() {
  disposePreviews();
  const list = filterProjects(category, document.querySelector('#search').value);
  document.querySelector('#result-count').textContent = `Liczba projektów: ${list.length}`;
- document.querySelector('#projects').innerHTML = list.length ? list.map(p=>{const photo=machines.find(m=>m.id===p.machine);return `<article ${photo?.preview?`data-machine-video="${photo.preview.youtubeId}" data-video-start="${photo.preview.start}"`:``} class="project-card ${p.id==='plc-ci'?'pipeline-project':''}"><div class="project-art ${p.accent} ${photo?'has-photo':''}" aria-label="${escape(p.title)}">${photo?`<img src="${photo.src}" alt="${escape(photo.alt)}" loading="lazy">`:''}${photo?'':`<span class="art-diagram" aria-hidden="true">${p.id==='plc-ci'?'[ RUN ]':'∿ ∿ ∿'}</span>`}</div><div class="card-body"><p class="card-sector">${escape(p.sector)}</p><h3>${escape(p.title)}</h3><button class="project-details" data-project="${p.id}" aria-label="Szczegóły: ${escape(p.title)}">Szczegóły projektu ↗</button><p>${escape(p.description)}</p><div class="tags">${p.tags.map(t=>`<span>${escape(t)}</span>`).join('')}</div>${photo?`<p class="photo-context">${escape(photo.description)}</p>${photo.preview?`<button type="button" class="preview-toggle">Wstrzymaj podgląd</button>`:``}`:''}</div>${p.id==='plc-ci'?'<div id="pipeline-demo"></div>':''}</article>`;}).join('') : '<p class="empty">Brak projektów dla tego wyszukiwania. Spróbuj innej technologii.</p>';
+ document.querySelector('#projects').innerHTML = list.length ? list.map(p=>{const photo=machines.find(m=>m.id===p.machine);return `<article ${photo?.preview?`data-machine-video="${photo.preview.youtubeId}" data-video-start="${photo.preview.start}"`:``} class="project-card ${p.id==='plc-ci'?'pipeline-project':''}"><div class="project-art ${p.accent} ${photo?'has-photo':''}" aria-label="${escape(p.title)}">${photo?`<img src="${photo.src}" alt="${escape(photo.alt)}" loading="lazy">`:''}${photo?'':`<span class="art-diagram" aria-hidden="true">${p.id==='plc-ci'?'[ RUN ]':'∿ ∿ ∿'}</span>`}</div>
+ <div class="card-body">
+  <h3>${escape(p.title)}</h3>
+  ${photo ? '' : `<p>${escape(p.description)}</p>`}
+  <div class="tags">${p.tags.map(t=>`<span>${escape(t)}</span>`).join('')}</div>
+  <div class="project-actions">
+   <button class="project-details" data-project="${p.id}" aria-label="Szczegóły: ${escape(p.title)}">Szczegóły ↗</button>
+   ${photo?.preview ? '<button type="button" class="preview-toggle">Wstrzymaj podgląd</button>' : ''}
+  </div>
+ </div>${p.id==='plc-ci'?'<div id="pipeline-demo"></div>':''}</article>`;}).join('') : '<p class="empty">Brak projektów dla tego wyszukiwania. Spróbuj innej technologii.</p>';
  disposePreviews=initMachinePreviews(document.querySelector('#projects'));
  initPipeline(document.querySelector('#pipeline-demo'),pipelineRuns);
 }
@@ -36,7 +45,8 @@ automationSkills.innerHTML = equipment.map(item => {
 if(!document.querySelector('.support-area')) document.querySelector('#skills').insertAdjacentHTML('afterend','<div class="support-area"><h3>Oprogramowanie i IT dla automatyki.</h3><div id="support-skills" class="software-groups"></div></div>');
 const dialog=document.querySelector('#project-dialog');
 dialog.setAttribute('aria-label','Szczegóły projektu');
-document.querySelector('#projects').addEventListener('click',e=>{const button=e.target.closest('[data-project]');if(!button)return;const p=projects.find(p=>p.id===button.dataset.project);document.querySelector('#project-detail').innerHTML=`<p class="eyebrow">${escape(p.category)}</p><h2>${escape(p.title)}</h2><p>${escape(p.sector)}</p><h3>Wyzwanie</h3><p>${escape(p.challenge)}</p><h3>Rozwiązanie</h3><p>${escape(p.solution)}</p>${p.url?`<a class="text-link" href="${p.url}" target="_blank" rel="noopener noreferrer">Repozytorium projektu ↗</a>`:''}`;dialog.showModal();});
+document.querySelector('#projects').addEventListener('click',e=>{const button=e.target.closest('[data-project]');if(!button)return;const p=projects.find(p=>p.id===button.dataset.project);const photo=machines.find(m=>m.id===p.machine);
+ document.querySelector('#project-detail').innerHTML=`<p class="eyebrow">${escape(p.category)}</p><h2>${escape(p.title)}</h2><p>${escape(p.sector)}</p><p>${escape(p.description)}</p><h3>Wyzwanie</h3><p>${escape(p.challenge)}</p><h3>Rozwiązanie</h3><p>${escape(p.solution)}</p>${photo ? `<p class="photo-context">${escape(photo.description)}</p>` : ''}${p.url?`<a class="text-link" href="${p.url}" target="_blank" rel="noopener noreferrer">Repozytorium projektu ↗</a>`:''}`;dialog.showModal();});
 dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 document.querySelector('#year').textContent=new Date().getFullYear();
@@ -88,46 +98,14 @@ if(!document.querySelector('#praca-z-ai')) document.querySelector('#o-mnie').ins
 if(!document.querySelector('.experience-section')) document.querySelector('#cv').insertAdjacentHTML('beforebegin',`<section class="section experience-section"><div class="section-head"><div><h2>${landing.career}</h2></div></div><div class="experience-grid">${experience.map((e,i)=>`<article class="experience-item"><small>${escape(e.period)}</small><h3>${escape(e.role)}</h3><p class="card-sector">${escape(e.company)}</p><p>${escape(landing.roles[i])}</p></article>`).join('')}</div></section>`);
 render();
 if(!document.querySelector('#dema')) document.querySelector('#projekty').insertAdjacentHTML('beforebegin',`<section id="dema" class="section demo-section">
-  <div class="demo-head">
-    <h2>${interactiveDemos.visu.title}</h2>
-    <div class="demo-switch">
-      ${landing.links.map(([id,label])=>`<a href="#${id}" aria-controls="${id}">${label}</a>`).join('')}
-    </div>
-  </div>
+  <h2>${interactiveDemos.visu.title}</h2>
   <div id="simulator-slot"><iframe class="simulator-frame" src="${interactiveDemos.visu.url}" title="Interaktywny symulator Visu3D" loading="lazy" allow="fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe><div class="demo-links"><a class="text-link" href="${interactiveDemos.visu.url}" target="_blank" rel="noopener noreferrer">Otwórz aplikację w nowej karcie ↗</a></div></div>
+  <h2>${interactiveDemos.hmi.title}</h2>
   <div id="hmi-demo"></div>
+  <h2>${interactiveDemos.scada.title}</h2>
   <div id="scada-demo"></div>
 </section>`);
 
-const demos = document.querySelector('#dema');
-function selectDemo(initial = false) {
-  const id = location.hash.slice(1);
-  const target = landing.links.find(([key])=>key===id);
-  if (!initial && !target && id !== 'dema') return;
-  const active = target?.[0] ?? landing.links[0][0];
-  const titles = {
-    'simulator-slot': interactiveDemos.visu.title,
-    'hmi-demo': interactiveDemos.hmi.title,
-    'scada-demo': interactiveDemos.scada.title
-  };
-  demos.querySelector('h2').textContent = titles[active];
-  for (const link of demos.querySelectorAll('.demo-switch a')) {
-    const panel = document.getElementById(link.getAttribute('aria-controls'));
-    panel.hidden = panel.id !== active;
-    link.setAttribute('aria-current',String(!panel.hidden));
-  }
-  if (target) demos.scrollIntoView({behavior:'instant'});
-}
-selectDemo(true);
-window.addEventListener('hashchange',()=>selectDemo());
-document.querySelectorAll('.shortcuts a,.demo-switch a').forEach(link=>{
-  link.addEventListener('click',event=>{
-    if (location.hash === link.hash) {
-      event.preventDefault();
-      selectDemo();
-    }
-  });
-});
 fetch('./public/visu3d-version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(!v?.sha)return;const url=`${interactiveDemos.visu.url}&v=${v.sha.slice(0,7)}`;document.querySelectorAll('.simulator-frame').forEach(f=>f.src=url);document.querySelectorAll(`.demo-links a[href^="${interactiveDemos.visu.url.split('?')[0]}"]`).forEach(a=>a.href=url);}).catch(()=>{});
 initScada(document.querySelector('#scada-demo'));
 initHmi(document.querySelector('#hmi-demo'));
