@@ -1,6 +1,6 @@
 import {chromium,expect} from '@playwright/test';
 import {browserChannel} from './browser.mjs';
-import {isHostingChallenge,verifyHostidoUpload} from './deploy-hostido.mjs';
+import {isHostingChallenge,publishWithRetries,verifyHostidoUpload} from './deploy-hostido.mjs';
 const target=new URL(process.argv[2]||'https://patrykchoinski.eu/');
 const app=new URL('src/app.mjs',target);
 let moduleError,challenged=false;
@@ -30,7 +30,7 @@ const challengeOnly = moduleError && challenged && /^Module response/.test(modul
 if (moduleError && !challengeOnly) throw moduleError;
 if (challengeOnly) {
  console.warn('::warning::Hosting anti-bot challenge blocked HTTP checks from this runner; verifying files over FTPS instead.');
- if (process.env.HOSTIDO_FTP_USERNAME) await verifyHostidoUpload({directory: process.argv.find(a => a.startsWith('--dist='))?.slice(7) || 'dist'});
+ if (process.env.HOSTIDO_FTP_USERNAME) await publishWithRetries(() => verifyHostidoUpload({directory: process.argv.find(a => a.startsWith('--dist='))?.slice(7) || 'dist'}));
  else console.warn('::warning::No FTPS credentials in this step; browser checks skipped.');
 }
 else if(process.argv.includes('--mime-only')){console.log('Published JavaScript MIME type verified.');}

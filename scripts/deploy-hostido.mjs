@@ -18,7 +18,7 @@ export function hostidoConfig(env=process.env){
  if(!user||!password)throw new Error('Add HOSTIDO_FTP_USERNAME and HOSTIDO_FTP_PASSWORD in repository Actions secrets. Use an FTP account restricted to the domain public_html directory.');
  return {host:'host150631.hostido.net.pl',port:21,user,password,secure:true,secureOptions:hostidoTlsOptions()};
 }
-export async function deployHostido({directory='dist',env=process.env,client=new Client(60000)}={}){
+export async function deployHostido({directory='dist',env=process.env,client=new Client(60000),done=new Set()}={}){
  try{
   const config=hostidoConfig(env),root=resolve(directory);
   for(const file of ['index.html','src/app.mjs','public/cv/Patryk-Choinski-CV.pdf','public/cv/Patryk-Choinski-CV-EN.pdf'])await readFile(resolve(root,file));
@@ -33,9 +33,10 @@ export async function deployHostido({directory='dist',env=process.env,client=new
   if(entries.some(entry=>['domains','imap','Maildir','public_html','public_ftp'].includes(entry.name)))throw Object.assign(new Error('FTP account must be restricted to the domain public_html directory.'),{code:'HOSTIDO_DIRECTORY'});
   const created=new Set();
   for(const file of uploads){
+   if(done.has(file.remote))continue; // Already sent by an earlier attempt of this run.
    const parts=file.remote.split('/');parts.pop();const folder=parts.join('/');
    if(folder&&!created.has(folder)){await client.ensureDir('/'+folder);await client.cd('/');created.add(folder);}
-   await client.uploadFrom(file.local,file.remote);
+   await client.uploadFrom(file.local,file.remote);done.add(file.remote);
   }
   console.log(`Uploaded ${uploads.length} files to patrykchoinski.eu over FTPS.`);
  }finally{client.close();}
@@ -57,14 +58,16 @@ export async function verifyHostidoUpload({directory='dist',env=process.env,clie
   console.log(`FTPS read-back verified ${files.length} files on patrykchoinski.eu.`);
  }finally{client.close();}
 }
+// Hostido rejects roughly every second FTPS session with 425, so allow enough fresh connections to get through.
 export async function publishWithRetries(operation,pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))){
- for(let attempt=1;attempt<=3;attempt++){
+ for(let attempt=1;attempt<=8;attempt++){
   try{return await operation();}catch(error){
-   if(error?.code!==425||attempt===3)throw error;
-   console.warn('Retrying temporary FTPS data-channel error (425).');await pause(attempt*3000);
+   if(error?.code!==425||attempt===8)throw error;
+   console.warn('Retrying temporary FTPS data-channel error (425), attempt '+attempt+' of 8 failed.');await pause(attempt*3000);
   }
  }
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
- publishWithRetries(()=>deployHostido()).catch(error=>{const code=String(error?.code||'UNKNOWN');console.error(`Hostido error code: ${/^(?:[0-9]{3}|[A-Z_]{2,60})$/.test(code)?code:'UNKNOWN'}`);if(error?.code===425){let detail=String(error.message);for(const value of [process.env.HOSTIDO_FTP_USERNAME,process.env.HOSTIDO_FTP_PASSWORD])if(value)detail=detail.split(value).join('[redacted]');console.error('FTPS data channel: '+detail.replace(/[\r\n]/g,' ').slice(0,300));}console.error('Hostido deployment failed. Check Actions secrets, the FTP account directory, TLS certificate and connection. Credentials are not logged.');process.exitCode=1;});
+ const done=new Set();
+ publishWithRetries(()=>deployHostido({done})).catch(error=>{const code=String(error?.code||'UNKNOWN');console.error(`Hostido error code: ${/^(?:[0-9]{3}|[A-Z_]{2,60})$/.test(code)?code:'UNKNOWN'}`);if(error?.code===425){let detail=String(error.message);for(const value of [process.env.HOSTIDO_FTP_USERNAME,process.env.HOSTIDO_FTP_PASSWORD])if(value)detail=detail.split(value).join('[redacted]');console.error('FTPS data channel: '+detail.replace(/[\r\n]/g,' ').slice(0,300));}console.error('Hostido deployment failed. Check Actions secrets, the FTP account directory, TLS certificate and connection. Credentials are not logged.');process.exitCode=1;});
 }

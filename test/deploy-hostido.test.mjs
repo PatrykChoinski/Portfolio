@@ -19,13 +19,17 @@ test('Hostido uploads only the built artifact, preserves remote files and publis
   await deployHostido({directory:root,env,client});
   assert.deepEqual(uploads.map(f=>f.remote).sort(),expected.sort());assert.equal(uploads.at(-1).remote,'index.html');assert.ok(uploads.every(f=>f.local.startsWith(root+sep)));assert.equal(calls.at(-1),'closed');
   const broad={...client,list:async()=>[{name:'domains'}],uploadFrom:async()=>assert.fail('Must not upload into hosting account root')};await assert.rejects(deployHostido({directory:root,env,client:broad}),{code:'HOSTIDO_DIRECTORY'});
+  const sent=[],done=new Set();let fail=true;const flaky={...client,uploadFrom:async(local,remote)=>{if(sent.length===2&&fail){fail=false;throw Object.assign(new Error('data'),{code:425});}sent.push(remote);}};
+  await assert.rejects(deployHostido({directory:root,env,client:flaky,done}),{code:425});await deployHostido({directory:root,env,client:flaky,done});
+  assert.deepEqual([...sent].sort(),expected.sort());assert.equal(sent.at(-1),'index.html');
   let closed=false;await assert.rejects(deployHostido({directory:root,env:{},client:{close:()=>closed=true}}),/Actions secrets/);assert.equal(closed,true);
  }finally{assert.ok(root.startsWith(resolve(tmpdir())+sep+'portfolio-hostido-'));await rm(root,{recursive:true,force:true});}
 });
 
 test('temporary FTPS data failures retry with fresh attempts but authentication failures stop',async()=>{
  const {publishWithRetries}=await import('../scripts/deploy-hostido.mjs');let attempts=0;
- assert.equal(await publishWithRetries(async()=>{attempts++;if(attempts<3)throw {code:425};return 'published';},async()=>{}),'published');assert.equal(attempts,3);
+ assert.equal(await publishWithRetries(async()=>{attempts++;if(attempts<8)throw {code:425};return 'published';},async()=>{}),'published');assert.equal(attempts,8);
+ attempts=0;await assert.rejects(publishWithRetries(async()=>{attempts++;throw {code:425};},async()=>{}),{code:425});assert.equal(attempts,8);
  attempts=0;await assert.rejects(publishWithRetries(async()=>{attempts++;throw Object.assign(new Error('Login failed'),{code:530});},async()=>{}),{code:530});assert.equal(attempts,1);
 });
 test('Hostido anti-bot challenge is recognised, our own pages and JS are not',()=>{
