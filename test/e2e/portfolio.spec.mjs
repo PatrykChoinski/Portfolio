@@ -4,7 +4,7 @@ test('mobile layout fits viewport and links reach sections',async({page})=>{awai
 test('CV is accessible under a repository subpath',async({page})=>{await page.goto('/public/cv/index.html');await expect(page.getByRole('heading',{name:'Patryk Choiński',exact:true})).toBeVisible();await expect(page.getByRole('heading',{name:'Kompetencje techniczne'})).toBeVisible();});
 test('automation comes first and all photos and application logos load',async({page})=>{
  await page.goto('/');
- await expect(page.locator('h1')).toContainText('Automatyka');
+ await expect(page.locator('h1')).toHaveText('ProgramistaPLC, HMI, SCADA.');
  await expect(page.locator('#automatyka .application-grid')).toHaveCount(0);
  await expect(page.locator('#automatyka> .section-head h2')).toHaveText('Automatyka dla przemysłu.');
  const packaging = await page.locator('.project-card').filter({has:page.getByRole('heading',{name:'Automatyka maszyn opakowaniowych',exact:true})}).boundingBox();
