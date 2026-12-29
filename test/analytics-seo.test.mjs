@@ -20,3 +20,10 @@ test('SEO metadata describes the actual person and canonical repository URL',()=
  assert.ok(head.includes('<link rel="canonical" href="https://patrykchoinski.eu/">'));assert.match(head,/og:image/);assert.ok(sitemap().includes(`<loc>${site.url}</loc>`));
  assert.match(privacyPage(),/noindex,follow/);assert.match(reportsPage(),/Search Console/);assert.match(reportsPage(),/po zalogowaniu/);
 });
+
+test('Hostido sends http and www visitors to the canonical address with a single 301',async()=>{
+ const {readFile}=await import('node:fs/promises');const rules=await readFile('hosting/.htaccess','utf8');
+ assert.ok(rules.includes(`RewriteRule ^ ${site.url.replace(/\/$/,'')}%{REQUEST_URI} [R=301,L,NE]`));
+ assert.match(rules,/%\{HTTPS\} !=on \[OR\]\r?\n\s*RewriteCond %\{HTTP_HOST\} \^www\\\. \[NC\]/);
+ assert.match(rules,/!\^\/\\\.well-known\/acme-challenge\//);
+});
