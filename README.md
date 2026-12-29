@@ -41,7 +41,7 @@ Aktualność stanowiska Field Application Engineer i publikację e-maila oraz te
 
 Workflow `.github/workflows/ci.yml`: testy po `push` do `main`, `pull_request` do `main` oraz ręcznie. Generuje CV, buduje stronę i sprawdza ją w Chromium. Deployment GitHub Pages następuje wyłącznie po sukcesie dla `main`; pull requesty nie publikują.
 
-Repozytorium używa `main` jako domyślnej gałęzi, a GitHub Pages jest skonfigurowane z **Source: GitHub Actions**. Adres strony: `https://patrykchoinski.github.io/Portfolio/`.
+Repozytorium używa `main` jako domyślnej gałęzi, a GitHub Pages jest skonfigurowane z **Source: GitHub Actions**. Główny adres strony (canonical): `https://patrykchoinski.eu/`; kopia: `https://patrykchoinski.github.io/Portfolio/`.
 
 Lokalny `git pull` nie jest zdarzeniem GitHub Actions. CI uruchamia pull request, push lub ręczne wywołanie w zakładce Actions.
 

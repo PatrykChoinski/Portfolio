@@ -31,7 +31,7 @@ await writeFile('dist/index.html',html.replace('</head>',seoHead()+'</head>'));
 await writeFile('dist/prywatnosc.html',privacyPage());
 await writeFile('dist/statystyki.html',reportsPage());
 await writeFile('dist/sitemap.xml',sitemap());
-await writeFile('dist/robots.txt',`User-agent: *\nAllow: /Portfolio/\nSitemap: ${site.url}sitemap.xml\n`);
+await writeFile('dist/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n`);
 await mkdir('dist/public/cv',{recursive:true});
 await writeFile('dist/public/cv/index.html',generateCvHtml());
 await writeFile('dist/public/cv/index-en.html',generateCvHtml('en'));

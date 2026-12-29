@@ -5,7 +5,7 @@ import {site} from '../src/data.mjs';
 import {seoHead,sitemap,privacyPage,reportsPage} from '../scripts/site-template.mjs';
 test('analytics accepts only configured production origin and portfolio path',()=>{
  assert.equal(measurementEnabled(site,new URL(site.url)),true);
- assert.equal(measurementEnabled(site,new URL('https://patrykchoinski.eu/')),true);
+ assert.equal(measurementEnabled(site,new URL('https://patrykchoinski.github.io/Portfolio/')),true);
  assert.equal(measurementEnabled(site,new URL('https://patrykchoinski.eu.evil.example/')),false);
  for(const url of ['http://127.0.0.1:4173/','https://example.com/Portfolio/','https://patrykchoinski.github.io/Other/'])assert.equal(measurementEnabled(site,new URL(url)),false);
  assert.equal(measurementEnabled({...site,measurementId:''},new URL(site.url)),false);
@@ -17,6 +17,6 @@ test('campaign mapping omits unapproved fields and contact-like values',()=>{
 test('SEO metadata describes the actual person and canonical repository URL',()=>{
  const head=seoHead(),schema=JSON.parse(head.match(/application\/ld\+json">(.*?)<\/script>/s)[1]);
  assert.equal(schema['@type'],'ProfilePage');assert.equal(schema.mainEntity.name,'Patryk Choiński');assert.equal(schema.url,site.url);
- assert.match(head,/rel="canonical"/);assert.match(head,/og:image/);assert.ok(sitemap().includes(`<loc>${site.url}</loc>`));
+ assert.ok(head.includes('<link rel="canonical" href="https://patrykchoinski.eu/">'));assert.match(head,/og:image/);assert.ok(sitemap().includes(`<loc>${site.url}</loc>`));
  assert.match(privacyPage(),/noindex,follow/);assert.match(reportsPage(),/Search Console/);assert.match(reportsPage(),/po zalogowaniu/);
 });

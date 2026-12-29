@@ -24,7 +24,7 @@ Nie są zbierane reklamy, demografia oparta na Google Signals ani nagrania sesji
 2. W Analytics → Administracja → Zdarzenia oznacz `cv_download` i `contact_click` jako kluczowe zdarzenia. Będą widoczne po pierwszym wystąpieniu; można też utworzyć je po nazwie.
 3. Administracja → Definicje niestandardowe: wymiary o zakresie Zdarzenie dla parametrów `section_id`, `project_id`, `category`, `contact_method`, `demo_name`, `percent_scrolled`, `metric_name`, `metric_rating`. Wskaźnik niestandardowy `metric_value` (liczba) pokazuje wartość Web Vitals; filtruj go po `metric_name`, ponieważ CLS jest bez jednostki, pozostałe metryki w ms. Nie rejestruj `metric_id` jako wymiaru (duża liczba unikalnych wartości).
 4. Strumień → Pomiar zaawansowany: wyłącz automatyczne wyświetlenia po zmianach historii, jeśli zostaną włączone. Ten portfolio mierzy jedno otwarcie dokumentu, a sekcje osobno jako `section_view`. Automatyczne zdarzenia Google np. `file_download` są osobne od własnego `cv_download`; nie należy sumować ich jako jednego wyniku.
-5. Search Console → prefiks `https://patrykchoinski.github.io/Portfolio/` → weryfikacja tagiem HTML. Dopiero po deploymentcie kod jest widoczny dla Google. Następnie zgłoś `https://patrykchoinski.github.io/Portfolio/sitemap.xml`.
+5. Search Console → prefiks `https://patrykchoinski.eu/` → weryfikacja tagiem HTML. Dopiero po deploymentcie kod jest widoczny dla Google. Następnie zgłoś `https://patrykchoinski.eu/sitemap.xml`.
 6. Po potwierdzeniu obu usług można powiązać Search Console z GA4 w ustawieniach integracji.
 
 ## SEO techniczne

@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
-const production='https://patrykchoinski.github.io/Portfolio/';
+const production='https://patrykchoinski.eu/';
 test('clean layout, full portrait and sticky navigation on desktop and mobile',async({page})=>{
  for(const width of [1280,390]){
   await page.setViewportSize({width,height:900});await page.goto('/');
@@ -22,7 +22,7 @@ test('production HTML contains project content and SEO even without JavaScript',
 });
 test('GA4 loads only after consent, sends one pageview and useful events without search/contact data',async({page})=>{
  let tagLoads=0;
- const config=(await readFile(new URL('../../src/data.mjs',import.meta.url),'utf8')).replace("url:'https://patrykchoinski.github.io/Portfolio/'","url:'http://127.0.0.1:4173/'");
+ const config=(await readFile(new URL('../../src/data.mjs',import.meta.url),'utf8')).replace("url:'https://patrykchoinski.eu/'","url:'http://127.0.0.1:4173/'");
  await page.route('https://www.googletagmanager.com/**',route=>{tagLoads++;return route.fulfill({contentType:'text/javascript',body:'/* mocked Google tag: no production data transmitted */'});});
  await page.route('**/src/data.mjs',route=>route.fulfill({contentType:'text/javascript',body:config}));
  await page.addInitScript(()=>document.addEventListener('click',event=>{const a=event.target.closest('a');if(a&&(/^(mailto:|tel:)/.test(a.getAttribute('href'))||a.getAttribute('download')!==null))event.preventDefault();}));

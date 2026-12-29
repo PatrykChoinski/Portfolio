@@ -367,14 +367,14 @@ export const pipelineRuns = [{"number":21,"date":"2026-09-22T10:19:42Z","url":"h
 export const site = {
  cvUrl:'https://patrykchoinski.eu/',
  adsensePublisherId:'ca-pub-9817885926030024',
- url:'https://patrykchoinski.github.io/Portfolio/',
- additionalUrls:['https://patrykchoinski.eu/'],
+ url:'https://patrykchoinski.eu/',
+ additionalUrls:['https://patrykchoinski.github.io/Portfolio/'],
  title:'Patryk Choiński | Automatyka przemysłowa | PLC · HMI · Motion',
  description:'Patryk Choiński — portfolio automatyki przemysłowej: PLC, HMI, SCADA, sterowanie ruchem, serwonapędy i aplikacje maszynowe.',
  measurementId:'G-9LDN9QT3BG',
  searchConsoleVerification:'pHfgscL4jHIHr1DB6bfPVhhSE_kVvRV8cjs6SMkTb0E',
  analyticsUrl:'https://analytics.google.com/analytics/web/#/a413259687p560519935/reports/intelligenthome',
- searchConsoleUrl:'https://search.google.com/search-console?resource_id=https%3A%2F%2Fpatrykchoinski.github.io%2FPortfolio%2F'
+ searchConsoleUrl:'https://search.google.com/search-console?resource_id=https%3A%2F%2Fpatrykchoinski.eu%2F'
 };
 
 
