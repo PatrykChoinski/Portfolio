@@ -372,7 +372,7 @@ export const site = {
  title:'Patryk Choiński | Automatyka przemysłowa | PLC · HMI · Motion',
  description:'Patryk Choiński — portfolio automatyki przemysłowej: PLC, HMI, SCADA, sterowanie ruchem, serwonapędy i aplikacje maszynowe.',
  measurementId:'G-9LDN9QT3BG',
- searchConsoleVerification:'pHfgscL4jHIHr1DB6bfPVhhSE_kVvRV8cjs6SMkTb0E',
+ searchConsoleVerification:['RGPjR5Ax67rr3K06apkSSZxWYZodLdtzLBX14PPyqYM','pHfgscL4jHIHr1DB6bfPVhhSE_kVvRV8cjs6SMkTb0E'],
  analyticsUrl:'https://analytics.google.com/analytics/web/#/a413259687p560519935/reports/intelligenthome',
  searchConsoleUrl:'https://search.google.com/search-console?resource_id=https%3A%2F%2Fpatrykchoinski.eu%2F'
 };
